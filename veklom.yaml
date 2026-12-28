@@ -1,0 +1,159 @@
+# ============================================================
+# VEKLOM CORPORATE REPOSITORY MANIFEST
+# Standard: VGS-004
+# Schema Version: 1.0.0-draft
+# ============================================================
+
+schema:
+  id: "VGS-004"
+  version: "1.0.0-draft"
+  manifest_type: "corporate-product"
+  visibility: "public"
+  validation_status: "PENDING"
+  last_reviewed: "2026-12-28"
+
+organization:
+  legal_name: "Veklom Inc."
+  brand_name: "VEKLOM"
+  jurisdiction: "CA"
+  province: "ON"
+  governing_statute: "Canada Business Corporations Act"
+  incorporation:
+    status: "REPORTED"
+    corporation_number: null
+    verification_status: "PENDING"
+    evidence_reference: null
+  website: "https://veklom.com"
+  tagline: "Where Cloud Meets Its Private Side."
+  government_affiliation:
+    claimed: false
+    endorsement_claimed: false
+
+product:
+  id: "VKLM-REAPEX-001"
+  name: "ReApex"
+  slug: "reapex"
+  division: "Verification & Execution Plane"
+  category: "AI Governance & Deterministic Verification"
+  summary: "Unified deterministic evaluation, dual-plane auditing, and compiled guard-spine runtime for reapex.veklom.com."
+  description: >
+    ReApex combines abide (execution and verification plane) and apex-judge
+    (OTA evaluation and dual-plane compiler) with a shared compiled bitmask
+    LUT cartridge (RCPT-1421) so executor and judge consume the same canonical
+    rules without short-circuit drift.
+  version: "0.1.0-draft"
+  development_status: "EXPERIMENTAL"
+  commercial_status: "RESEARCH"
+  canonical_url: "https://reapex.veklom.com"
+  documentation_url: null
+  audiences:
+    - "DEVELOPERS"
+    - "ENTERPRISE_EVALUATORS"
+  intended_use_cases:
+    - "Deterministic multi-violation guard evaluation"
+    - "Shadow-mode executor/judge parity checking"
+  excluded_use_cases:
+    - "Unverified production enforcement without independent audit"
+
+repository:
+  id: "VKLM-REPO-REAPEX-001"
+  name: "reapex"
+  url: "https://github.com/veklom-dev/reapex"
+  classification: "SOURCE"
+  visibility: "PRIVATE"
+  implementation_access: "RESTRICTED"
+  source_code_included: true
+  binaries_included: false
+  default_branch: "main"
+  documentation:
+    readme: "README.md"
+    workspace_overview: "WORKSPACE_OVERVIEW.md"
+    manifest_schema: "veklom.schema.json"
+
+capabilities:
+  entries:
+    - id: "VKLM-CAP-001"
+      name: "RCPT-1421 Compiled Bitmask LUT Guard Spine"
+      description: "Constant-time Uint8Array[8] evaluator returning full violationBitmask without short-circuiting and fail-closed 0x80000000 on invalid schema."
+      status: "VERIFIED"
+      evidence_ids:
+        - "VKLM-EVD-001"
+      falsification_condition: "Any test vector in falsifier.test.ts fails or multi_breach_g2_g3 returns a bitmask other than 6."
+      last_verified: "2026-12-28"
+    - id: "VKLM-CAP-002"
+      name: "Shadow-Mode Drift Comparator"
+      description: "Runs evaluateGuardSpine() alongside legacy decisions and logs decision/bitmask diffs without overriding authoritative results."
+      status: "VERIFIED"
+      evidence_ids:
+        - "VKLM-EVD-001"
+      falsification_condition: "Shadow mode mutates the authoritative return value or drops a bitmask diff."
+      last_verified: "2026-12-28"
+    - id: "VKLM-CAP-003"
+      name: "abide TypeScript Check"
+      description: "abide2 (1) passes tsc --noEmit with exit code 0."
+      status: "VERIFIED"
+      evidence_ids:
+        - "VKLM-EVD-002"
+      falsification_condition: "npm run lint exits non-zero in abide."
+      last_verified: "2026-12-21"
+    - id: "VKLM-CAP-004"
+      name: "Cloudflare Workers Deployment"
+      description: "Deploy abide and/or apex-judge to reapex.veklom.com."
+      status: "PLANNED"
+      evidence_ids: []
+      falsification_condition: "N/A - not yet implemented."
+      last_verified: null
+
+verification:
+  overall_status: "PENDING"
+  evidence:
+    - id: "VKLM-EVD-001"
+      claim_id: "VKLM-CAP-001"
+      status: "VERIFIED"
+      evidence_type: "TEST_REPORT"
+      artifact_url: "shared/cartridges/rcpt-1421/falsifier.test.ts"
+      test_date: "2026-12-28"
+      independent_verification: false
+    - id: "VKLM-EVD-002"
+      claim_id: "VKLM-CAP-003"
+      status: "VERIFIED"
+      evidence_type: "TYPECHECK"
+      artifact_url: "abide/tsconfig.json"
+      test_date: "2026-12-21"
+      independent_verification: false
+
+governance:
+  corporate_standard: "VGS-004"
+  compliance_level: "DRAFT"
+  approvals:
+    technical: "PENDING"
+    security: "PENDING"
+    legal: "PENDING"
+    corporate: "PENDING"
+
+licensing:
+  license_status: "PENDING_REVIEW"
+  license_identifier: null
+  license_file: "LICENSE"
+  open_source: null
+  rights_granted_by_manifest: false
+
+legal:
+  government_endorsement_claimed: false
+  regulatory_certification_claimed: false
+  copyright:
+    year: 2026
+    verified_rights_holder: null
+    notice: "Copyright ownership pending verification."
+  disclaimer_review_status: "PENDING_COUNSEL_REVIEW"
+
+manifest:
+  version: "1.0.0-draft"
+  source_of_truth: "CORPORATE_REGISTRY"
+  approved_for_publication: false
+  validation:
+    schema_passed: false
+    links_passed: false
+    claims_passed: false
+    ip_review_passed: false
+    security_review_passed: false

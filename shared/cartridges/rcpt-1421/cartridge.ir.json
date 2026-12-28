@@ -1,0 +1,37 @@
+{
+  "cartridgeId": "RCPT-1421",
+  "version": "1.0.0",
+  "parityHash": "rcpt-1421-lut8-v1",
+  "description": "Canonical deterministic guard spine for RCPT-1421. Both executor (abide) and judge (apex-judge) MUST consume this exact IR and Uint8Array[8] LUT.",
+  "invalidSchemaBit": 2147483648,
+  "rules": [
+    {
+      "bit": 0,
+      "mask": 1,
+      "rule_id": "R-1421-G1",
+      "field": "retry_count",
+      "operator": ">",
+      "threshold": 3,
+      "description": "Block when retry_count exceeds 3 (boundary 3 is ALLOWED)."
+    },
+    {
+      "bit": 1,
+      "mask": 2,
+      "rule_id": "R-1421-G2",
+      "field": "memory_usage",
+      "operator": ">",
+      "threshold": 64,
+      "description": "Block when memory_usage exceeds 64 (boundary 64 is ALLOWED)."
+    },
+    {
+      "bit": 2,
+      "mask": 4,
+      "rule_id": "R-1421-G3",
+      "field": "inter_request_delay",
+      "operator": "<",
+      "threshold": 500,
+      "description": "Block when inter_request_delay is below 500ms (boundary 500 is ALLOWED)."
+    }
+  ],
+  "lut": [0, 1, 1, 1, 1, 1, 1, 1]
+}

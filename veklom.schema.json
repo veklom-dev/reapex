@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://veklom.com/schemas/vgs-004/veklom.schema.json",
+  "title": "VEKLOM VGS-004 Repository Manifest",
+  "type": "object",
+  "required": [
+    "schema",
+    "organization",
+    "product",
+    "repository",
+    "capabilities",
+    "verification",
+    "governance",
+    "licensing",
+    "legal",
+    "manifest"
+  ],
+  "properties": {
+    "schema": {
+      "type": "object",
+      "required": ["id", "version", "manifest_type", "visibility", "validation_status"],
+      "properties": {
+        "id": { "const": "VGS-004" },
+        "version": { "type": "string" },
+        "manifest_type": { "enum": ["corporate-product", "library", "standard", "tool"] },
+        "visibility": { "enum": ["public", "private", "internal"] },
+        "validation_status": { "enum": ["PENDING", "PASSED", "FAILED"] },
+        "last_reviewed": { "type": ["string", "null"] }
+      }
+    },
+    "organization": {
+      "type": "object",
+      "required": ["legal_name", "brand_name", "jurisdiction", "governing_statute"],
+      "properties": {
+        "legal_name": { "type": "string" },
+        "brand_name": { "type": "string" },
+        "jurisdiction": { "type": "string" },
+        "governing_statute": { "type": "string" }
+      }
+    },
+    "product": {
+      "type": "object",
+      "required": ["id", "name", "slug", "version", "development_status", "commercial_status"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^VKLM-[A-Z0-9-]+$" },
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "version": { "type": "string" },
+        "development_status": { "enum": ["VERIFIED", "IMPLEMENTED", "EXPERIMENTAL", "PLANNED", "RESTRICTED", "DEPRECATED"] },
+        "commercial_status": { "enum": ["RESEARCH", "PREVIEW", "PILOT", "AVAILABLE", "RETIRED"] }
+      }
+    },
+    "repository": {
+      "type": "object",
+      "required": ["id", "name", "classification", "visibility", "default_branch"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "classification": { "enum": ["DISCOVERY", "SOURCE", "DISTRIBUTION"] },
+        "visibility": { "enum": ["PUBLIC", "PRIVATE", "INTERNAL"] },
+        "default_branch": { "type": "string" }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "required": ["entries"],
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "status", "evidence_ids"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^VKLM-CAP-[0-9]+$" },
+              "name": { "type": "string" },
+              "status": { "enum": ["VERIFIED", "IMPLEMENTED", "EXPERIMENTAL", "PLANNED", "RESTRICTED", "DEPRECATED"] },
+              "evidence_ids": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "verification": { "type": "object" },
+    "governance": { "type": "object" },
+    "licensing": {
+      "type": "object",
+      "required": ["license_status", "rights_granted_by_manifest"],
+      "properties": {
+        "rights_granted_by_manifest": { "const": false }
+      }
+    },
+    "legal": { "type": "object" },
+    "manifest": {
+      "type": "object",
+      "required": ["version", "approved_for_publication", "validation"]
+    }
+  }
+}
