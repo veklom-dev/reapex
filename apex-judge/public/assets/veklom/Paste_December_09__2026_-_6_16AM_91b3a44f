@@ -1,0 +1,478 @@
+Independent Audit Bench
+Audit design specs, implementation plans, code diffs, and agent skills independently across the 100-point rubric and 13 Zero Tolerance Iron Laws.
+
+OTA Channel:
+apex-main
+Upgraded Blueprint Loaded — Ready for Verification Re-Audit
+
+Baseline AUD-2026-6167: 34.0/100 · 8 remediation patches applied
+
+
+[ZT-07] Removed all unverified quality gate self-scores (Truthfulness 96%, Target 94/90+, category point claims) and replaced them with a REQ-to-CON traceability matrix and verifiable RED-GREEN TDD test gates.
+[ZT-06] Defined the complete escrow state machine, exact Stripe PaymentIntent/Connect to X402 SHA-256 hash-chained ledger mapping, full PostgreSQL + PostGIS DDL with integer-cent BIGINT checks, and stripped unbuilt AI photo verification and RSI rebalancing bloat.
+[STACK-EXPO-01] Re-aligned the client architecture from mobile-web React to Expo SDK 53+ (React Native 0.79, NativeWind v4) with expo-location + expo-task-manager background tracking, CameraView with inline style prop overlays (zero className), Pressable 44pt+ targets (zero TouchableOpacity), SafeAreaProvider + KeyboardAvoidingView, custom AccessibleModal (zero Alert.alert), and atomic Zustand selectors.
+[ZT-05] Added concrete RED-GREEN TDD verification scenarios for double-lock idempotency, tampered/non-monotonic GPS rejection, 15-minute dispute freeze transitions, background walker trust gate enforcement, and waitFor()-based offline queue drain tests.
+[ZT-10] Consolidated the dual Rust + Node.js backend into a single modular TypeScript (Node.js 22 + Fastify 5 + Zod + PostgreSQL 16/PostGIS) runtime with explicit Consumes/Produces contracts and Create/Test file boundaries.
+Load sample artifact: Test gold specs, rationalized implementation plans, and RN anti-pattern diffs.
+Gold Spec (PASS)
+Hand-Wavy Plan (REJECT)
+RN Anti-Pattern Diff (REJECT)
+Veklom Raft/MCP Draft (REJECT)
+Artifact Stage & Reviewer Lens
+Design Spec
+Impl Plan
+Code / Diff
+Agent Skill
+Project Name
+austin dog walking marketplace x402 settlement platform build plan (1)
+Originating System
+Apex Blueprint
+Target Stack Profile
+
+Expo / React Native
+Version
+1.0.1-tweaked
+Grading Engine
+AI + Static
+Static Engine
+Blueprint Specification, Plan, or Code Payload
+3116 words
+Upload File
+# Austin Dog-Walking Marketplace & X402 Settlement Platform
+
+**Target Stack:** Expo SDK 53+ (React Native 0.79, TypeScript, NativeWind v4, Zustand) + Single Unified Backend Runtime (Node.js 22, Fastify 5, Zod, PostgreSQL 16 + PostGIS)
+**Delivery Scope:** 2 Engineers, 8 Weeks, Austin Pilot (Downtown, Zilker, South Congress, East Austin)
+
+---
+
+## 1. Product Scope & YAGNI Consolidation
+
+A two-sided local marketplace for Austin dog owners and vetted walkers:
+1. **Walker Trust Gate:** Walkers cannot browse open jobs or accept bookings until identity verification, Austin service-zone geofence binding, background-check attestation, and Stripe Connect Express payout onboarding reach `VERIFIED` state.
+2. **Upfront Escrow Lock:** Owners book 30- or 60-minute walks. Funds are authorized and captured via Stripe PaymentIntents into a platform escrow account and recorded atomically in an immutable, hash-chained X402 programmable settlement ledger.
+3. **Live Background GPS & Check-In Proof:** Walkers run native background location tracking via `expo-location` and `expo-task-manager`, buffering signed coordinates offline in `expo-sqlite` with monotonic sequence numbers, plus photo check-ins captured with `expo-camera` (`CameraView`).
+4. **15-Minute Dispute Freeze & Automated 85/15 Split:** Walk completion transitions escrow into `DISPUTE_WINDOW` for exactly 900 seconds. If no dispute is raised and telemetry meets minimum distance/duration thresholds, the settlement worker releases 85% to the walker's Stripe Connect account, retains 15% platform fee, and appends a SHA-256 X402 settlement receipt. Disputed walks fail closed into `FROZEN_DISPUTE` until admin adjudication.
+
+### Architecture Consolidation Decision
+- **Removed Multi-Runtime Bloat:** Replaced the dual Rust + Node.js backend with a **single TypeScript (Node.js 22 + Fastify 5 + Zod)** modular monolith backed by **PostgreSQL 16 + PostGIS**.
+- **Financial Integrity Without Dual Runtimes:** All monetary quantities use PostgreSQL `BIGINT` integer cents (`USD_CENTS`) with `CHECK` constraints, `SERIALIZABLE` / row-locked (`SELECT ... FOR UPDATE`) transactions, and deterministic Node `crypto` SHA-256 hash chaining for X402 ledger entries.
+- **Removed Unspecified Claims:** Stripped unbuilt AI photo verification and multi-city RSI fee/latency rebalancing from the MVP blueprint.
+
+---
+
+## 2. Subsystem Decomposition & Isolated File Boundaries
+
+Each subsystem exposes typed `Consumes` and `Produces` interfaces with strict boundary ownership.
+
+### 2.1 Subsystem A: Trust Gate & Identity (`apps/api/src/modules/trust-gate`)
+- **Consumes:** `WalkerOnboardingInput`, `WebhookEventStripeAccountUpdated`, `AdminVerificationDecision`
+- **Produces:** `WalkerEligibilityStatus`, `WalkerProfileDTO`, `DomainAuditEvent`
+- **Files:**
+  - `Create`: `apps/api/src/modules/trust-gate/trust-gate.service.ts`
+  - `Create`: `apps/api/src/modules/trust-gate/trust-gate.routes.ts`
+  - `Create`: `apps/api/src/modules/trust-gate/trust-gate.schema.ts`
+  - `Test`: `apps/api/src/modules/trust-gate/__tests__/trust-gate.test.ts`
+
+### 2.2 Subsystem B: Booking & Escrow Settlement (`apps/api/src/modules/escrow`)
+- **Consumes:** `CreateBookingCommand`, `CancelBookingCommand`, `CompleteWalkCommand`, `StripeWebhookEvent`, `DisputeCommand`, `AdjudicateDisputeCommand`
+- **Produces:** `BookingEscrowRecord`, `X402LedgerReceipt`, `StripeTransferInstruction`, `PayoutReleaseResult`
+- **Files:**
+  - `Create`: `apps/api/src/modules/escrow/escrow.state-machine.ts`
+  - `Create`: `apps/api/src/modules/escrow/escrow.service.ts`
+  - `Create`: `apps/api/src/modules/escrow/x402-ledger.service.ts`
+  - `Create`: `apps/api/src/modules/escrow/stripe-adapter.ts`
+  - `Create`: `apps/api/src/modules/escrow/settlement.worker.ts`
+  - `Create`: `apps/api/src/modules/escrow/escrow.routes.ts`
+  - `Test`: `apps/api/src/modules/escrow/__tests__/escrow.state-machine.test.ts`
+  - `Test`: `apps/api/src/modules/escrow/__tests__/escrow.integration.test.ts`
+
+### 2.3 Subsystem C: Signed Telemetry & Check-In (`apps/api/src/modules/telemetry`)
+- **Consumes:** `SignedTelemetryBatch`, `CheckInPhotoUploadRequest`, `WalkIdParam`
+- **Produces:** `TelemetryAckResponse`, `WalkLiveMetrics`, `WebSocketWalkTickEvent`
+- **Files:**
+  - `Create`: `apps/api/src/modules/telemetry/telemetry.verifier.ts`
+  - `Create`: `apps/api/src/modules/telemetry/telemetry.service.ts`
+  - `Create`: `apps/api/src/modules/telemetry/telemetry.ws.ts`
+  - `Create`: `apps/api/src/modules/telemetry/telemetry.routes.ts`
+  - `Test`: `apps/api/src/modules/telemetry/__tests__/telemetry.verifier.test.ts`
+
+### 2.4 Subsystem D: Shared Contracts (`packages/contracts`)
+- **Consumes:** None (leaf package)
+- **Produces:** Canonical Zod schemas, OpenAPI 3.1 spec generator, TypeScript DTOs, deterministic state enums
+- **Files:**
+  - `Create`: `packages/contracts/src/escrow.schema.ts`
+  - `Create`: `packages/contracts/src/telemetry.schema.ts`
+  - `Create`: `packages/contracts/src/trust-gate.schema.ts`
+  - `Create`: `packages/contracts/src/openapi.ts`
+  - `Test`: `packages/contracts/src/__tests__/openapi.parity.test.ts`
+
+### 2.5 Subsystem E: Expo SDK 53+ Mobile Client (`apps/mobile`)
+- **Consumes:** `packages/contracts` schemas, REST + WebSocket endpoints, Stripe React Native PaymentSheet
+- **Produces:** Signed GPS batches, Booking commands, Check-in photos, Dispute submissions
+- **Files:**
+  - `Create`: `apps/mobile/src/app/_layout.tsx`
+  - `Create`: `apps/mobile/src/stores/useWalkStore.ts`
+  - `Create`: `apps/mobile/src/stores/useAuthStore.ts`
+  - `Create`: `apps/mobile/src/services/location-task.ts`
+  - `Create`: `apps/mobile/src/services/offline-gps-queue.ts`
+  - `Create`: `apps/mobile/src/services/telemetry-signer.ts`
+  - `Create`: `apps/mobile/src/components/AccessibleModal.tsx`
+  - `Create`: `apps/mobile/src/components/CheckInCameraModal.tsx`
+  - `Create`: `apps/mobile/src/screens/owner/OwnerBookingScreen.tsx`
+  - `Create`: `apps/mobile/src/screens/owner/OwnerLiveTrackScreen.tsx`
+  - `Create`: `apps/mobile/src/screens/walker/WalkerActiveWalkScreen.tsx`
+  - `Create`: `apps/mobile/src/screens/walker/WalkerOnboardingScreen.tsx`
+  - `Test`: `apps/mobile/src/services/__tests__/offline-gps-queue.test.ts`
+  - `Test`: `apps/mobile/src/screens/__tests__/OwnerLiveTrackScreen.test.tsx`
+  - `Test`: `apps/mobile/src/screens/__tests__/WalkerActiveWalkScreen.test.tsx`
+
+---
+
+## 3. Canonical Data Model (PostgreSQL 16 + PostGIS)
+
+All monetary columns store integer USD cents (`BIGINT`). Negative amounts are blocked by `CHECK` constraints. Immutable X402 ledger entries are append-only via database trigger.
+
+```sql
+CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+CREATE TYPE user_role AS ENUM ('owner', 'walker', 'admin');
+CREATE TYPE walker_verification_status AS ENUM ('UNVERIFIED', 'PENDING_REVIEW', 'VERIFIED', 'SUSPENDED');
+CREATE TYPE escrow_state AS ENUM (
+  'DRAFT',
+  'PAYMENT_PENDING',
+  'ESCROW_LOCKED',
+  'WALK_IN_PROGRESS',
+  'DISPUTE_WINDOW',
+  'FROZEN_DISPUTE',
+  'PAYOUT_RELEASED',
+  'REFUNDED_FULL',
+  'REFUNDED_PARTIAL',
+  'CANCELLED'
+);
+CREATE TYPE dispute_outcome AS ENUM ('RELEASE_TO_WALKER', 'PARTIAL_REFUND_50_50', 'FULL_REFUND_TO_OWNER');
+
+CREATE TABLE users (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  role user_role NOT NULL,
+  email TEXT NOT NULL UNIQUE,
+  full_name TEXT NOT NULL,
+  ed25519_public_key_hex TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE walker_profiles (
+  user_id UUID PRIMARY KEY REFERENCES users(id) ON DELETE RESTRICT,
+  verification_status walker_verification_status NOT NULL DEFAULT 'UNVERIFIED',
+  background_check_attested BOOLEAN NOT NULL DEFAULT FALSE,
+  stripe_connect_account_id TEXT UNIQUE,
+  stripe_payouts_enabled BOOLEAN NOT NULL DEFAULT FALSE,
+  service_center GEOGRAPHY(POINT, 4326) NOT NULL,
+  service_radius_meters INTEGER NOT NULL CHECK (service_radius_meters BETWEEN 800 AND 16093),
+  rating_avg NUMERIC(3,2) NOT NULL DEFAULT 5.00,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX idx_walker_service_center ON walker_profiles USING GIST (service_center);
+
+CREATE TABLE bookings_escrow (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  owner_id UUID NOT NULL REFERENCES users(id),
+  walker_id UUID REFERENCES users(id),
+  duration_minutes SMALLINT NOT NULL CHECK (duration_minutes IN (30, 60)),
+  pickup_point GEOGRAPHY(POINT, 4326) NOT NULL,
+  scheduled_start_at TIMESTAMPTZ NOT NULL,
+  actual_start_at TIMESTAMPTZ,
+  actual_end_at TIMESTAMPTZ,
+  dispute_window_expires_at TIMESTAMPTZ,
+  gross_amount_cents BIGINT NOT NULL CHECK (gross_amount_cents > 0),
+  platform_fee_cents BIGINT NOT NULL CHECK (platform_fee_cents >= 0),
+  walker_payout_cents BIGINT NOT NULL CHECK (walker_payout_cents >= 0),
+  telemetry_fee_cents BIGINT NOT NULL DEFAULT 2 CHECK (telemetry_fee_cents >= 0),
+  state escrow_state NOT NULL DEFAULT 'DRAFT',
+  stripe_payment_intent_id TEXT UNIQUE,
+  stripe_transfer_id TEXT UNIQUE,
+  last_telemetry_seq BIGINT NOT NULL DEFAULT 0,
+  verified_distance_meters INTEGER NOT NULL DEFAULT 0 CHECK (verified_distance_meters >= 0),
+  version INTEGER NOT NULL DEFAULT 1,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  CONSTRAINT chk_split_sum CHECK (platform_fee_cents + walker_payout_cents = gross_amount_cents)
+);
+
+CREATE TABLE walk_telemetry_points (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  booking_id UUID NOT NULL REFERENCES bookings_escrow(id) ON DELETE RESTRICT,
+  seq_num BIGINT NOT NULL CHECK (seq_num > 0),
+  recorded_at TIMESTAMPTZ NOT NULL,
+  location GEOGRAPHY(POINT, 4326) NOT NULL,
+  accuracy_meters REAL NOT NULL CHECK (accuracy_meters >= 0 AND accuracy_meters <= 100),
+  speed_mps REAL NOT NULL CHECK (speed_mps >= 0 AND speed_mps <= 15),
+  ed25519_sig_hex TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (booking_id, seq_num)
+);
+
+CREATE TABLE walk_checkins (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  booking_id UUID NOT NULL REFERENCES bookings_escrow(id) ON DELETE RESTRICT,
+  photo_storage_key TEXT NOT NULL,
+  photo_sha256_hex TEXT NOT NULL,
+  captured_at TIMESTAMPTZ NOT NULL,
+  location GEOGRAPHY(POINT, 4326) NOT NULL
+);
+
+CREATE TABLE x402_ledger_entries (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  booking_id UUID NOT NULL REFERENCES bookings_escrow(id) ON DELETE RESTRICT,
+  event_type TEXT NOT NULL CHECK (event_type IN (
+    'ESCROW_LOCKED', 'DISPUTE_FROZEN', 'PAYOUT_SETTLED', 'REFUND_FULL', 'REFUND_PARTIAL'
+  )),
+  gross_cents BIGINT NOT NULL CHECK (gross_cents >= 0),
+  walker_credit_cents BIGINT NOT NULL CHECK (walker_credit_cents >= 0),
+  platform_credit_cents BIGINT NOT NULL CHECK (platform_credit_cents >= 0),
+  owner_refund_cents BIGINT NOT NULL CHECK (owner_refund_cents >= 0),
+  stripe_ref TEXT NOT NULL,
+  prev_entry_hash CHAR(64) NOT NULL,
+  entry_hash CHAR(64) NOT NULL UNIQUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE disputes (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  booking_id UUID NOT NULL UNIQUE REFERENCES bookings_escrow(id) ON DELETE RESTRICT,
+  opened_by UUID NOT NULL REFERENCES users(id),
+  reason_code TEXT NOT NULL CHECK (reason_code IN ('NO_SHOW', 'SHORT_WALK', 'SAFETY_INCIDENT', 'INCOMPLETE_ROUTE')),
+  notes TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('OPEN', 'ADJUDICATED')),
+  outcome dispute_outcome,
+  adjudicated_by UUID REFERENCES users(id),
+  adjudicated_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE idempotency_keys (
+  scope_key TEXT PRIMARY KEY,
+  request_hash CHAR(64) NOT NULL,
+  response_status INTEGER NOT NULL,
+  response_body JSONB NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+```
+
+---
+
+## 4. Escrow State Machine, Stripe-to-X402 Mapping & Refund Rules
+
+### 4.1 Deterministic Escrow State Transitions
+Allowed transitions enforced in `escrow.state-machine.ts` AND guarded by optimistic `version` + `SELECT ... FOR UPDATE`:
+- `DRAFT` -> `PAYMENT_PENDING` (Owner creates booking + Stripe PaymentIntent created with `capture_method: 'automatic'`)
+- `PAYMENT_PENDING` -> `ESCROW_LOCKED` (Stripe `payment_intent.succeeded` webhook verified; writes `ESCROW_LOCKED` X402 entry)
+- `ESCROW_LOCKED` -> `CANCELLED` / `REFUNDED_FULL` / `REFUNDED_PARTIAL` (Deterministic cancellation policy below)
+- `ESCROW_LOCKED` -> `WALK_IN_PROGRESS` (Assigned `VERIFIED` walker starts walk within 30m of `pickup_point`)
+- `WALK_IN_PROGRESS` -> `DISPUTE_WINDOW` (Walker ends walk; `dispute_window_expires_at = now() + 900s`)
+- `DISPUTE_WINDOW` -> `FROZEN_DISPUTE` (Owner files dispute before `dispute_window_expires_at`, OR verified distance `< 200m` for 30m walk / `< 400m` for 60m walk auto-freezes fail-closed)
+- `DISPUTE_WINDOW` -> `PAYOUT_RELEASED` (Settlement worker runs when `now() >= dispute_window_expires_at` AND no open dispute AND telemetry distance gate passes; executes Stripe Connect Transfer for `walker_payout_cents` and writes `PAYOUT_SETTLED` X402 entry)
+- `FROZEN_DISPUTE` -> `PAYOUT_RELEASED` | `REFUNDED_PARTIAL` | `REFUNDED_FULL` (Only via `admin` RBAC adjudication endpoint)
+
+### 4.2 Stripe to X402 Ledger Mapping
+1. **Booking Checkout:** Owner pays `gross_amount_cents` via Stripe PaymentSheet (`PaymentIntent` with `transfer_group: booking_id` and `idempotencyKey: 'pi_' + booking_id`).
+2. **Escrow Lock:** On verified `payment_intent.succeeded`, server computes `platform_fee_cents = Math.round(gross_amount_cents * 0.15)` and `walker_payout_cents = gross_amount_cents - platform_fee_cents` (85/15 exact integer split) and appends `ESCROW_LOCKED` to `x402_ledger_entries` with `entry_hash = SHA256(prev_entry_hash | booking_id | event_type | gross_cents | walker_credit_cents | platform_credit_cents | owner_refund_cents | stripe_ref)`.
+3. **Payout Release:** Settlement worker calls `stripe.transfers.create({ amount: walker_payout_cents, currency: 'usd', destination: walker.stripe_connect_account_id, transfer_group: booking_id }, { idempotencyKey: 'tr_' + booking_id })`, then atomically marks `PAYOUT_RELEASED` and appends `PAYOUT_SETTLED`.
+4. **Chargeback Fail-Closed Handler:** On Stripe `charge.dispute.created` webhook, server immediately locks the booking row; if state is `ESCROW_LOCKED` or `DISPUTE_WINDOW`, it forces `FROZEN_DISPUTE` and suspends pending transfers.
+
+### 4.3 Deterministic Cancellation & Partial-Refund Rules
+- **Owner cancels >= 120 minutes before `scheduled_start_at`:** 100% refund (`REFUNDED_FULL`) via `stripe.refunds.create`.
+- **Owner cancels < 120 minutes before `scheduled_start_at`:** 50% refund to owner, 35% compensation to walker via Connect transfer, 15% platform fee (`REFUNDED_PARTIAL`).
+- **Walker cancels any time before `WALK_IN_PROGRESS`:** 100% refund to owner (`REFUNDED_FULL`) + booking re-queued if > 60 minutes out; walker reliability score decremented.
+- **Walker no-show (> 15 minutes past `scheduled_start_at` without `WALK_IN_PROGRESS`):** Owner can trigger `NO_SHOW_CANCEL` -> 100% refund (`REFUNDED_FULL`).
+
+---
+
+## 5. Canonical OpenAPI 3.1 / WebSocket Contract & RBAC Matrix
+
+All REST endpoints, WebSocket streams, and Admin CLI tools consume `packages/contracts/src/openapi.ts`.
+
+### 5.1 Endpoint & RBAC Matrix
+| Surface | Method / Path | Allowed Roles | Idempotency-Key Required | Fail-Closed Guard |
+|---|---|---|---|---|
+| Walker Onboarding | `POST /v1/walkers/onboarding` | `walker` | Yes | Rejects non-Austin coordinates outside 10-mile core (`30.2672, -97.7431`) |
+| Admin Verify Walker | `POST /v1/admin/walkers/:id/verify` | `admin` | Yes | Requires `background_check_attested = true` and `stripe_payouts_enabled = true` |
+| Create Booking | `POST /v1/bookings` | `owner` | Yes | Rejects if `walker_id` not `VERIFIED` or slot conflicts |
+| Accept Booking | `POST /v1/bookings/:id/accept` | `walker` | Yes | Rejects if caller `verification_status !== 'VERIFIED'` |
+| Cancel Booking | `POST /v1/bookings/:id/cancel` | `owner`, `walker` | Yes | Deterministic time-delta refund matrix |
+| Start Walk | `POST /v1/walks/:id/start` | `walker` | Yes | Requires `state === 'ESCROW_LOCKED'` and GPS within 150m of pickup |
+| Ingest Signed GPS | `POST /v1/walks/:id/telemetry` | `walker` | Yes (batch hash) | Verifies Ed25519 signature + `seq_num > last_telemetry_seq` |
+| Upload Check-In | `POST /v1/walks/:id/checkins` | `walker` | Yes | Verifies `state === 'WALK_IN_PROGRESS'` and SHA-256 photo digest |
+| Complete Walk | `POST /v1/walks/:id/complete` | `walker` | Yes | Transitions to `DISPUTE_WINDOW` (`+900s`), never directly to payout |
+| Open Dispute | `POST /v1/walks/:id/dispute` | `owner` | Yes | Forces `FROZEN_DISPUTE` if `now() <= dispute_window_expires_at` |
+| Adjudicate Dispute | `POST /v1/admin/disputes/:id/adjudicate` | `admin` | Yes | Only path out of `FROZEN_DISPUTE` |
+| Live Walk Telemetry | `WS /v1/ws/walks/:id` | `owner`, `walker`, `admin` | N/A | JWT + booking participant ownership check on upgrade |
+| Stripe Webhook | `POST /v1/webhooks/stripe` | `stripe-sig` | Event ID dedup | Verifies `Stripe-Signature` HMAC before JSON parse |
+
+### 5.2 Canonical Telemetry & Error Envelope Schema
+```json
+{
+  "SignedTelemetryBatch": {
+    "type": "object",
+    "required": ["bookingId", "points"],
+    "properties": {
+      "bookingId": { "type": "string", "format": "uuid" },
+      "points": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 50,
+        "items": {
+          "type": "object",
+          "required": ["seqNum", "recordedAt", "lat", "lng", "accuracyMeters", "speedMps", "ed25519SigHex"],
+          "properties": {
+            "seqNum": { "type": "integer", "minimum": 1 },
+            "recordedAt": { "type": "string", "format": "date-time" },
+            "lat": { "type": "number", "minimum": 30.0, "maximum": 30.6 },
+            "lng": { "type": "number", "minimum": -98.1, "maximum": -97.4 },
+            "accuracyMeters": { "type": "number", "minimum": 0, "maximum": 100 },
+            "speedMps": { "type": "number", "minimum": 0, "maximum": 15 },
+            "ed25519SigHex": { "type": "string", "pattern": "^[0-9a-f]{128}$" }
+          }
+        }
+      }
+    }
+  },
+  "ApiError": {
+    "type": "object",
+    "required": ["code", "message", "requestId"],
+    "properties": {
+      "code": { "type": "string" },
+      "message": { "type": "string" },
+      "requestId": { "type": "string", "format": "uuid" }
+    }
+  }
+}
+```
+
+---
+
+## 6. 4-Layer Defense-in-Depth & Offline Signed GPS Buffering
+
+1. **Layer 1 — Mobile Client Validation:** React Hook Form + Zod validates inputs before network dispatch; `expo-secure-store` stores the device Ed25519 private key; `expo-location` (`startLocationUpdatesAsync` with foreground service notification on Android and `showsBackgroundLocationIndicator: true` on iOS) signs each point (`canonical = bookingId|seqNum|recordedAt|lat|lng|accuracyMeters|speedMps`) and writes to `expo-sqlite` (`pending_gps_points`) with an atomic auto-incrementing `seq_num` before attempting upload.
+2. **Layer 2 — API Gateway Edge:** Fastify + Zod schema validation rejects malformed payloads (`400`), enforces JWT auth + role RBAC (`401`/`403`), enforces `Idempotency-Key` replay protection via `idempotency_keys`, and rate-limits telemetry endpoints (`60 req/min/walk`).
+3. **Layer 3 — Domain Invariants:** `telemetry.verifier.ts` verifies the Ed25519 signature against `users.ed25519_public_key_hex`, rejects non-monotonic `seq_num <= last_telemetry_seq`, rejects impossible teleportation jumps (`speed > 15 m/s` between consecutive coordinates), and `escrow.state-machine.ts` blocks illegal state transitions.
+4. **Layer 4 — Database Constraints:** PostgreSQL `UNIQUE (booking_id, seq_num)`, `CHECK` constraints on integer cents and split totals, `FOR UPDATE` row locks, and append-only triggers on `x402_ledger_entries` guarantee zero double-payouts even under concurrent worker restarts.
+
+---
+
+## 7. Expo SDK 53+ Mobile Client, Screens, Accessibility & 60fps UX
+
+### 7.1 Mandatory Stack & Code Hygiene Rules
+- **Navigation & Safe Areas:** Expo Router v5 wrapped in `SafeAreaProvider`; every screen respects `useSafeAreaInsets()` and wraps text inputs in `KeyboardAvoidingView` (`behavior={Platform.OS === 'ios' ? 'padding' : 'height'}`).
+- **Controls & Overlays:** Use `Pressable` with `minWidth: 44, minHeight: 44` hit targets (zero `TouchableOpacity`). Use custom `AccessibleModal` (RN `Modal` with `accessibilityViewIsModal`, backdrop press, and close button) for errors, cancellations, and disputes (zero `Alert.alert()` or `window.alert()`).
+- **Camera:** `CheckInCameraModal` uses `CameraView` from `expo-camera` styled exclusively via inline `style` prop (`style={{ flex: 1 }}`) with sibling overlay containers — zero `className` on `CameraView`.
+- **State Management:** Zustand stores accessed strictly via atomic scalar selectors (e.g., `const walkState = useWalkStore((s) => s.walkState);`) — zero object-returning selectors.
+- **Logging:** Structured `logger.info` / `logger.error` service forwarding redacted events — zero `console.log()`.
+
+### 7.2 Core Screen Specifications
+1. **Owner Booking & Escrow Checkout (`OwnerBookingScreen`):**
+   - Displays Austin neighborhood walker cards (`30m $25` / `60m $42` transparent breakdown showing 85% walker / 15% platform), PostGIS distance badge, and Stripe PaymentSheet checkout.
+   - Micro-interaction: `expo-haptics` `ImpactFeedbackStyle.Medium` on booking lock + Reanimated spring check badge (`<= 16ms` frame budget).
+2. **Owner Live Track & Dispute Window (`OwnerLiveTrackScreen`):**
+   - Real-time `react-native-maps` polyline updated from `WS /v1/ws/walks/:id`, live distance/elapsed timer, check-in photo thumbnail card, and a high-contrast 15-minute `DISPUTE_WINDOW` countdown banner with a 1-tap `Report Issue / Freeze Payout` `Pressable` opening `AccessibleModal`.
+3. **Walker Onboarding & Trust Gate (`WalkerOnboardingScreen`):**
+   - Step-by-step progress checklist: Austin Zone Selection -> Background Check Attestation -> Stripe Connect Express Onboarding -> Device Key Provisioning. Job feed remains locked with clear status banner until `VERIFIED`.
+4. **Walker Active Walk & Offline GPS (`WalkerActiveWalkScreen`):**
+   - Large thumb-friendly `Start Walk` / `Capture Check-In` / `Complete Walk` `Pressable` controls (`56pt` height), live offline queue counter (`Synced` vs `Queued offline: N pts`), and automatic `expo-sqlite` drain when connectivity resumes.
+
+### 7.3 WCAG 2.1 AA & 60fps Performance Budgets
+- **Contrast:** >= 4.5:1 body text (`#F8FAFC` on `#0F172A`, `#1E293B` on `#FFFFFF`) and >= 3:1 UI borders/focus rings.
+- **Screen Readers:** Explicit `accessibilityRole`, `accessibilityLabel`, and `accessibilityState={{ disabled, busy }}` on every interactive element and live countdown region (`accessibilityLiveRegion="polite"`).
+- **60fps Budget:** GPS buffer writes run asynchronously on `expo-sqlite`; map polyline re-renders throttle to 1Hz while Reanimated animations execute exclusively on the UI thread (`useSharedValue` + `withSpring`) under `< 16.6ms` per frame.
+
+---
+
+## 8. REQ-to-CON Traceability Matrix
+
+| REQ ID | Requirement | Contract / Artifact (`CON`) | Verification Gate |
+|---|---|---|---|
+| `REQ-01` | Only `VERIFIED` walkers within Austin radius can accept walks | `WalkerProfileDTO`, `POST /v1/bookings/:id/accept`, `idx_walker_service_center` | `trust-gate.test.ts` + RBAC integration test |
+| `REQ-02` | Idempotent upfront escrow lock with exact 85/15 integer split | `idempotency_keys`, `chk_split_sum`, `x402_ledger_entries` | `escrow.integration.test.ts` (concurrent double-lock test) |
+| `REQ-03` | Tamper-evident offline-capable signed GPS telemetry | `SignedTelemetryBatch`, `telemetry.verifier.ts`, `offline-gps-queue.ts` | `telemetry.verifier.test.ts` + `offline-gps-queue.test.ts` |
+| `REQ-04` | Mandatory 900s post-walk dispute freeze + fail-closed payout gate | `escrow.state-machine.ts`, `settlement.worker.ts`, `disputes` table | `escrow.state-machine.test.ts` + worker freeze tests |
+| `REQ-05` | Accessible Expo SDK 53+ Owner/Walker UX with custom modals & background GPS | `AccessibleModal.tsx`, `CheckInCameraModal.tsx`, `location-task.ts` | RNTL component tests with `waitFor()` + accessibility audit |
+
+---
+
+## 9. Mandatory RED-GREEN TDD Verification Scenarios
+
+All tests use deterministic test fixtures and `waitFor()` condition-based assertions (zero `sleep()`/`setTimeout()`, zero `*-mock` testIDs, zero test-only production methods).
+
+1. **Double-Lock Idempotency (`escrow.integration.test.ts`):**
+   - **RED:** Send two concurrent `POST /v1/bookings` requests with identical `Idempotency-Key` and assert second request creates duplicate `bookings_escrow` row before idempotency middleware is wired.
+   - **GREEN:** Wire `idempotency_keys` transaction lock; assert HTTP `201` on first, identical cached response on second, and `COUNT(*) === 1` in `bookings_escrow` and `x402_ledger_entries`.
+2. **Tampered GPS Payload & Non-Monotonic Sequence Rejection (`telemetry.verifier.test.ts`):**
+   - **RED:** Submit `SignedTelemetryBatch` with modified `lat` after signing and duplicate `seqNum`; assert server rejects nothing yet.
+   - **GREEN:** Enable Ed25519 verification and `seq_num > last_telemetry_seq` check; assert HTTP `422` (`INVALID_TELEMETRY_SIGNATURE` / `NON_MONOTONIC_SEQUENCE`) and zero rows written to `walk_telemetry_points`.
+3. **15-Minute Dispute Freeze & Fail-Closed Settlement (`escrow.state-machine.test.ts`):**
+   - **RED:** Trigger `settlement.worker.ts` at `dispute_window_expires_at - 1s` and on a `FROZEN_DISPUTE` booking; assert premature payout fails.
+   - **GREEN:** Enforce time-gate and `state === 'DISPUTE_WINDOW'` + zero open disputes; assert zero Stripe Transfer calls while frozen and exact `PAYOUT_RELEASED` + X402 hash-chain entry once expired and undisputed.
+4. **Background Walker Trust Gate Enforcement (`trust-gate.test.ts`):**
+   - **RED:** Attempt `POST /v1/bookings/:id/accept` as `UNVERIFIED` or `SUSPENDED` walker.
+   - **GREEN:** Enforce RBAC + `verification_status === 'VERIFIED'` guard; assert HTTP `403` (`WALKER_NOT_VERIFIED`).
+5. **Offline GPS Queue Drain & Live Screen Transitions (`offline-gps-queue.test.ts`, `OwnerLiveTrackScreen.test.tsx`):**
+   - **RED:** Simulate offline state while recording 5 GPS points, restore network, and open dispute modal on `OwnerLiveTrackScreen`.
+   - **GREEN:** Use `waitFor()` to assert monotonic `seq_num` 1..5 flush in order once online, and `waitFor()` to assert `AccessibleModal` renders dispute confirmation without `Alert.alert()`.
+
+---
+
+## 10. 8-Week Execution Plan (2 Engineers)
+
+- **Weeks 1–2 (Foundation & Contracts):** Initialize monorepo (`packages/contracts`, `apps/api`, `apps/mobile`), deploy PostgreSQL 16 + PostGIS migrations, implement Trust Gate + RBAC + `Idempotency-Key` middleware, and pass RED-GREEN Gate 1.
+- **Weeks 3–5 (Escrow, Stripe, Offline Signed Telemetry):** Implement `escrow.state-machine.ts`, Stripe PaymentIntent + Connect webhooks, X402 hash-chained ledger, `expo-location` background task + `expo-sqlite` queue, and `CheckInCameraModal` (`CameraView` inline `style`).
+- **Weeks 6–7 (Settlement Worker, Dispute Adjudication, Live Map UI):** Ship `settlement.worker.ts` (900s freeze), Admin dispute endpoints, `OwnerLiveTrackScreen` WebSocket map, and WCAG 2.1 AA / 60fps audits.
+- **Week 8 (Austin Pilot Hardening):** Run full contract + integration + RNTL test suite in CI, onboard first 30 Austin walkers across Downtown, Zilker, South Congress, and East Austin, and execute live end-to-end test walks.
+Outbound OTA Return Webhook (Optional)
+Verdict broadcasts live over OTA stream channel apex-main.
+
+Run Independent Audit
+Active Enforcement Gate
+Minimum Pass
+
+90.0 / 100
+
+Iron Laws
+
+13 Gates
+
+Design Spec Lens
+
+Zero TBD / TODO / ambiguous requirements that could be built two ways
+Internal consistency across data models, API contracts, and UI flows
+Focused single-plan scope (flags multi-subsystem specs needing decomposition)
+Expo / React Native Checks
+
+Double quotes on strings; zero broken single-quote apostrophes
+Individual Zustand selectors (no object-returning selectors)
+Pressable over TouchableOpacity; custom modals over Alert.alert
+Recent Verdicts
+8 total
+
+austin dog walking marketplace x402 settlement platform build plan (1)
+
+Design Spec · REJECT
+
+34.0
+
+Veklom Compute MCP Gateway
+
+Design Spec · PASS
+
+97.2
+
+Veklom Compute MCP Gateway
+
+Design Spec · REJECT
+
+38.1
+
+PulseLedger Mobile Wallet
+
+Design Spec · PASS
+
+97.2

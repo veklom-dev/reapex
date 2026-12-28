@@ -1,0 +1,6 @@
+{
+  "name": "Apex Judge",
+  "description": "Independent architectural blueprint auditor and real-time OTA grading bridge that enforces 90+ quality standards so coding systems never grade their own homework.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

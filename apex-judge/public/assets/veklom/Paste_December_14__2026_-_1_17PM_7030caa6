@@ -1,0 +1,538 @@
+What This Pattern Is Called
+The exact engineering name for what we built is Single-IR Dual-Projection Compilation (in VE LAB we also call it Two-Plane Compilation with Cryptographic Dual-Plane Sync, or a Proof-Carrying Specification).
+Here are the precise terms you can use with any engineer or coding agent:
+Canonical IR (Intermediate Representation): One strict, machine-validated JSON structure (cartridge.ir.json / blueprint.ir.json) that acts as the single source of truth. Neither the human doc nor the machine spec is authored independently.
+Deterministic Dual Projection (Two-Plane Compiler): A zero-LLM compiler mechanically generates both views from that one IR:
+Plane A (Human Projection): Plain-English contract (HUMAN.md / BLUEPRINT.md) so the human can read and approve every rule, boundary, and acceptance test.
+Plane B (Machine Projection): Strict schema, task graph, constraints, and runnable verification tests for the IDE / coding agent.
+Cryptographic Dual-Plane Sync (RFC-8785 JCS + SHA-256): Both outputs embed the exact same canonical hash of the IR, and a deterministic sync checker verifies 1-to-1 parity (every rule_id, input, constraint, and task ID in the human plan exists identically in the machine plan). If either side is edited or an agent drifts, verification fails closed immediately.
+Why It Makes IDE / Coding Agents Dramatically More Accurate
+Normally, an AI planner writes a long Markdown doc—or writes Markdown and JSON separately. Markdown is ambiguous (so the coding agent invents details and drifts), while separate Markdown + JSON silently desync so the human approves one thing and the agent builds another.
+In VE LAB, we solved this in three steps:
+All unstructured reasoning is distilled into one validated Canonical IR (cartridge.ir.json).
+A pure deterministic compiler (zero LLM calls) renders HUMAN.md (Plane A) alongside manifest.json, guard.ts/py/rs, grammar.gbnf, world.wit, and falsifier.test.* (Plane B) from that single IR.
+verifyDualPlaneSync() checks that every rule ID, field name, and RFC-8785 digest matches bit-for-bit across both planes—making silent drift structurally impossible.
+How to Wire This Into Apex Blueprint
+Your existing apex-blueprint-audit-kit/ already handles the adversarial audit and refinement pass up to Step 4. To upgrade Apex Blueprint into a Two-Plane IDE Agent Planner, replace the final free-form Markdown output with a 3-step deterministic compiler:
+Make the final LLM output a strict Canonical IR (blueprint.ir.json):
+blueprint_id, rfc8785_digest, human_summary
+scope_boundaries: exact allowed_paths[] and denied_paths[] (capability subtraction so the coding agent can't wander into unrelated files)
+invariants[]: each with a stable rule_id (e.g., BP-INV-01), machine-checkable assertion, and plain_english
+tasks[]: ordered DAG of atomic steps, each with task_id, files_to_touch[], depends_on[], plain_english, and verification_cmd
+falsifiers[]: concrete negative/edge-case tests that must pass before the blueprint counts as complete
+Compile Both Planes Deterministically (Zero LLM in the Loop):
+Human Plane (BLUEPRINT.human.md): Auto-generated from blueprint.ir.json showing the plain-English plan, exact BP-INV-* rules, file boundaries, and the RFC-8785 digest so the human can sign off knowing it is 100% faithful to what the agent will execute.
+IDE Agent Plane (BLUEPRINT.agent.json + blueprint.verify.ts): The machine-readable task DAG, strict file/symbol boundaries, and an executable verifier script the coding agent runs after every task.
+Run verifyBlueprintDualPlaneSync() as a Hard Gate:
+Before the IDE agent starts (and before commit/merge), check that the RFC-8785 digest in BLUEPRINT.human.md matches BLUEPRINT.agent.json, every rule_id and task_id matches 1-to-1, and every verification_cmd / falsifier passed. If anything drifted, halt fail-closed and report the exact mismatched ID. And then also we've come across this discovery, right? So the final output should be coming out in this manner. I'm actually running, because right now we can't get this going the way I need it to go, to test out something to me which I would call valid, not something that's already hardcoded inside of the system, which is the pre-existing plans for the examples, right?
+But right now what I've done is I've grabbed an example and I've run it through the Apex judge again to see exactly where we're at, if you're reaching the mark or if you're still below the mark on what has to happen. Because if I wouldn't have done that, then I would have thought this was doing a good job, but really the plans were garbage. And that's what Apex is here to solve. The judge is here to solve to make sure that this is exactly the product that nobody can beat. And the reason you can't beat it is because we're not judging our own work.
+
+Worked for 2m 13s
+Compile and lint the updated app
+Not started
+Verify dual-plane compiler and verifier script
+Not started
+Test live blueprint compilation end-to-end
+Not started
+Check output UI and unit tests
+Not started
+AUD-2026-2812
+·
+Apex Blueprint
+·
+Design Spec
+·
+Expo / React Native
+·
+v1.0.0
+·
+Deep AI + Static
+test
+REJECT — Zero Tolerance Blocker Triggered
+This blueprint establishes strong domain modeling for integer-cent escrow, PostGIS geospatial queries, and Expo mobile ergonomics, but fails audit due to mid-contract truncation in Section 07 that omits CON-003 through CON-005. Multiple missing database entities, an escrow creation timing contradiction, unverified formal verification stamps, and absent TDD verification plans block approval until completed.
+Independent Quality Score
+75.0
+/ 100
+Minimum required: 90.0 · 151215ms
+Spec Compliance: Issues Found
+Zero Tolerance: 3 Blockers
+Checklist: 9/10 passed
+Verified Strengths
+Enforces strict integer-cent BIGINT arithmetic with a database CHECK constraint (walker_cents + platform_cents = total_cents) and Stripe Connect manual-capture custody paired with a 15-minute post-walk dispute hold.
+Applies Expo React Native best practices in Section 05, including individual Zustand primitive selectors, Pressable targets >= 44pt, SafeAreaView insets, inline style props on CameraView, and explicit idle/loading/success/error UI states.
+Separates capability-based DDD bounded contexts with constructor-injected dependencies (Clock, IdGenerator, OutboxPublisher) and a partial-indexed transactional outbox_events table.
+Concrete specification discipline: zero mocked intelligence stubs or TBD/hand-wavy placeholders.
+Objective framing: zero self-grading rationalizations or unverified confidence excuses detected.
+Resilient error architecture: explicitly addresses boundary validation / Defense-in-Depth recovery.
+Cannot Verify From Spec Alone
+Header claims of SMT VERIFIED_SAT across 14 constraints, TLA+ VERIFIED_DEADLOCK_FREE across 6 states, and SEKED Score 6.45/9 cannot be verified without the underlying formal specification files or model-checker logs.
+The P95 < 80ms PostGIS query latency budget and EXPLAIN-verified zero N+1 joins cannot be proven from static blueprint text without schema DDL, realistic seed data, and query execution plans.
+Screen-locked iOS and Android background GPS reliability via expo-location TaskManager and off-main-thread photo compression cannot be verified without live device testing under OS battery throttling.
+Live command execution output (actual test runner exit code 0) cannot be proven from static text alone — verify against the live repository.
+Physical device 60fps Reanimated timing, keyboard avoidance, and native CameraView permissions require runtime simulator/device verification.
+100-Point Quality Control Breakdown
+Every category must clear its 90% minimum floor alongside zero unresolved blockers.
+6 Weighted Categories
+Visual Design & Dopamine UX
+20.0
+/ 25
+Below Minimum Floor
+Min 22.5
+Strong high-contrast dark palette, skeleton loaders, haptic Pressable states, and live countdown feedback, though typography scale, spacing tokens, and completion delight states are underspecified.
+Defines concrete WCAG-compliant dark surface tokens (#09090B background, #141417 card, #FFFFFF primary text, #00F0FF accent) and skeleton shimmer states.
+Includes haptic feedback, scale-98 Pressable feedback, and a 15-minute post-walk countdown banner.
+Omits typographic hierarchy scale, spacing/radius tokens, animation timing curves, and completion celebration UX for finished walks and payouts.
+Functionality & Completeness
+15.0
+/ 25
+Below Minimum Floor
+Min 22.5
+The specification truncates mid-sentence inside CON-002 and omits core entities, authentication flows, and contracts for GPS telemetry, settlement, and disputes.
+Capped below 22.5 floor due to 1 active Zero Tolerance violation(s).
+Truncates at 'walkerCe' in CON-002, leaving CON-003 (GPS & CameraView), CON-004 (15m settlement), and CON-005 (ratings & chargeback defense) completely missing from Section 07.
+Omits canonical tables for dog profiles, pickup addresses/gate codes, pricing tiers, check-in photo metadata, and two-way star ratings despite promising them in Sections 04 and 05.
+Contradicts itself on escrow_ledger timing: Section 06 states escrow_ledger is written when the walker starts the walk, whereas CON-002 states POST /api/v1/bookings/{id}/confirm writes escrow_ledger.
+Performance & Optimization
+12.5
+/ 15
+Below Minimum Floor
+Min 13.5
+Solid selector discipline, debounced search, partial/covering database indexes, and listener cleanup, tempered by storage ambiguity and platform-specific profiling gaps.
+Enforces individual Zustand selectors, requestId stale-response cancellation, 250ms debounced radius search, and covering/partial Postgres indexes.
+Specifies clean teardown of timers, WebSockets, and AppState listeners on walk completion and screen blur.
+Ambiguously mixes local SQLite (Section 05) and SQLite/AsyncStorage (Section 06) for the GPS ring buffer and references iOS-only os_signpost markers without an Android profiling plan.
+User Experience & Usability
+12.5
+/ 15
+Below Minimum Floor
+Min 13.5
+Thoughtful outdoor ergonomics, accessible modal focus management, and OS permission recovery, with minor omissions in walker earnings and admin dispute screens.
+Specifies 56pt primary Start/Complete Walk Pressable targets for one-handed outdoor use, Settings deep-links for Always Allow Location, and accessible modal focus trapping and restoration.
+Covers empty, loading, and actionable error recovery states across discovery, checkout, active walk, and live map screens.
+Lacks screen flow definitions for walker onboarding/earnings reserve views and admin dispute adjudication, and uses single-quoted string literals in Section 05 despite forbidding them in Section 03.
+Innovation & Differentiation
+8.5
+/ 10
+Below Minimum Floor
+Min 9.0
+Pragmatic, domain-fit mechanisms like signed offline GPS ring buffering and the 15-minute dispute freeze window deliver real trust value without YAGNI bloat.
+Combines screen-locked GPS ring buffering with a monotonic sequence guard and live offline count badge for cellular dead zones.
+Uses a 15-minute post-walk dispute hold window backed by SHA-256 settlement receipts to balance same-day walker payouts with chargeback protection.
+Keeps scope disciplined to a single TypeScript backend and Expo client for a 2-person, 8-week build.
+Code Quality & Architecture
+6.5
+/ 10
+Below Minimum Floor
+Min 9.0
+Clean DDD bounded contexts and DI boundaries are undermined by incomplete module contracts, client-side HMAC key ambiguity, and missing TDD verification plans.
+Capped below 9 floor due to 2 active Zero Tolerance violation(s).
+Defines explicit SOLID/DI boundaries, strict additionalProperties: false JSON schemas on CON-001/002, and an immutable outbox pattern.
+Fails to specify server-side per-session ephemeral key provisioning for client-signed walk_telemetry_pings payload_hmac, risking embedded secret leakage.
+Lacks a TDD RED-GREEN test architecture and verification commands for CON-002 through CON-005.
+Standards & Zero Tolerance Findings
+Calibrated as Critical (Blocker), Important, or Minor.
+9 findings
+ZT-01
+·
+Zero Tolerance Blocker
+Prohibited console.log() detected
+leOpacity, alert(), console.log()` in user flows, or single quotes containin
+Required Fix: Remove all console.log() statements and surface status or failure details through descriptive UI error states.
+RN-01
+·
+Important
+TouchableOpacity used instead of Pressable
+FORBIDDEN: Do NOT use TouchableOpacity, alert(), console.log() in user flows,
+Required Fix: Use Pressable for interactive touch targets to ensure consistent press feedback and modern RN ergonomics.
+ZT-06
+·
+Zero Tolerance Blocker
+Truncated Specification Missing CON-003, CON-004, and CON-005 Contracts
+Section 07 ends mid-token at 'walkerCe' inside CON-002, leaving three of five core requirements without module contracts, schemas, or error invariants.
+Required Fix: Complete CON-002 Error Invariants and author full module contracts (endpoint, exports, Consumes/Produces, DI, RBAC, schemas, verification command) for CON-003, CON-004, and CON-005.
+ZT-05
+·
+Zero Tolerance Blocker
+Missing End-to-End TDD and Acceptance Verification Plan
+Only CON-001 defines a verification command ('npm test -- eligibilityGate'); no RED-GREEN test plan covers escrow concurrency, Stripe webhooks, or offline GPS replay.
+Required Fix: Add a dedicated Verification & Test Strategy section specifying unit, Postgres concurrency (SELECT FOR UPDATE SKIP LOCKED), webhook idempotency, and Expo component tests with executable commands.
+ZT-07
+·
+Important
+Unverified Formal Verification Stamps and Placeholder Seal
+Header asserts SMT VERIFIED_SAT, TLA+ VERIFIED_DEADLOCK_FREE, and 'HMAC SEAL: SAMPLE_REFERENCE_SEAL_LIVE_COMPILE_ISSUES_HMAC_SHA256' without reproducible artifacts.
+Required Fix: Remove sample placeholder seals and either attach reproducible TLA+/SMT specifications and CI check commands or mark formal proofs as pending until verified.
+SPEC-01
+·
+Critical
+Missing Core Entities for Pricing, Pet Profiles, Photos, and Ratings
+CON-002 computes totalCents from a canonical pricing table, Section 05 requires dog profile and pickup address, and REQ-003/005 require photos and ratings, none of which exist in Section 07 Canonical Entities.
+Required Fix: Add pricing_rules (or walker rate columns), pet_profiles, walk_checkin_photos, and walk_ratings tables plus pickup address/geo columns on bookings.
+SPEC-02
+·
+Important
+Internal Contradiction on Escrow Ledger Creation and Partial Cancel Semantics
+Section 06 states escrow_ledger is written when the walk starts (IN_PROGRESS), whereas CON-002 writes escrow_ledger at booking confirmation (AUTHORIZED_LOCKED); Section 06 also describes capturing 25% and 'refunding 75%' on an uncaptured manual PaymentIntent.
+Required Fix: Align Section 06 and CON-002 on creating escrow_ledger at AUTHORIZED_LOCKED (with captured_at updated on start) and clarify partial capture via Stripe amount_to_capture which releases the remaining 75% authorization hold.
+ZT-11
+·
+Important
+Client-Side Telemetry HMAC Key Provisioning Unspecified
+walk_telemetry_pings requires payload_hmac generated by the Expo client during offline drops without specifying ephemeral per-walk key issuance.
+Required Fix: Issue a short-lived, walk-scoped HMAC signing key from POST /api/v1/walks/:id/start stored in SecureStore rather than shipping any static secret in the mobile bundle.
+RN-02
+·
+Minor
+Single-Quoted Code Examples and Ambiguous Offline Storage Engine
+Section 05 uses single quotes in JSX props and labels despite Section 03 forbidding them, and Sections 05/06 conflict between 'local SQLite' and 'SQLite/AsyncStorage'.
+Required Fix: Standardize all blueprint JSX/TS string literals to double quotes and lock the offline GPS queue to expo-sqlite (WAL mode) with explicit schema and flush limits.
+Pre-Completion Gate
+Automated mandatory readiness checks
+9/10
+Code Standards
+·
+Missing
+Zero console.log() statements in user-facing flows
+Detected console.log() call that violates UI-only user communication.
+Performance
+·
+Verified
+Individual state selectors (no render-loop object selectors)
+No object-returning selector anti-patterns detected.
+Functionality
+·
+Verified
+Real integrations (zero mocked intelligence or TODO stubs)
+No mock or TODO placeholders found.
+Spec & Plan Rigor
+·
+Verified
+Zero hand-wavy placeholders (TBD / 'similar to Task N' / vague edge cases)
+Concrete, self-contained specifications without TBD placeholders.
+Evidence Discipline
+·
+Verified
+No self-grading rationalizations ('should pass', 'tests later', 'quick fix')
+No self-grading excuses detected.
+Testing Discipline
+·
+Verified
+Real behavior tests & condition-based waiting (no mock-IDs or arbitrary sleeps)
+No testing anti-patterns or arbitrary sleep delays detected.
+Resilience
+·
+Verified
+Defense-in-Depth & explicit error/loading/empty recovery states
+Error recovery and boundary states are addressed.
+Accessibility & UX
+·
+Verified
+WCAG 2.1 AA accessibility & navigation hierarchy
+Accessibility and navigation ergonomics specified.
+Visual & Dopamine UX
+·
+Verified
+Dopamine-driven UX (micro-interactions, 60fps polish, latency budget)
+Visual craft, micro-interactions, and performance budgets are defined.
+Verification
+·
+Verified
+Pre-completion TDD / automated verification plan present
+Verification strategy and test cases are defined.
+Return-to-Apex Remediation Directive
+Send this structured critique back to Apex Blueprint, Cursor, or your coding agent to close the grading loop.
+Copy Return Directive
+APEX JUDGE RETURN DIRECTIVE — REJECT (75.0/100; 90.0+ required)
+Target Project: "test" | Stage: Design Spec (Apex Blueprint) | Submitted by: Apex Blueprint
+Do Not Grade Your Own Homework. Apply every required correction below in your blueprint/plan and re-submit over OTA for independent re-verification:
+MANDATORY RULE VIOLATIONS TO FIX:
+[ZERO-TOLERANCE BLOCKER] ZT-01 — Prohibited console.log() detected
+Fix: Remove all console.log() statements and surface status or failure details through descriptive UI error states.
+[IMPORTANT] RN-01 — TouchableOpacity used instead of Pressable
+Fix: Use Pressable for interactive touch targets to ensure consistent press feedback and modern RN ergonomics.
+[ZERO-TOLERANCE BLOCKER] ZT-06 — Truncated Specification Missing CON-003, CON-004, and CON-005 Contracts
+Fix: Complete CON-002 Error Invariants and author full module contracts (endpoint, exports, Consumes/Produces, DI, RBAC, schemas, verification command) for CON-003, CON-004, and CON-005.
+[ZERO-TOLERANCE BLOCKER] ZT-05 — Missing End-to-End TDD and Acceptance Verification Plan
+Fix: Add a dedicated Verification & Test Strategy section specifying unit, Postgres concurrency (SELECT FOR UPDATE SKIP LOCKED), webhook idempotency, and Expo component tests with executable commands.
+[IMPORTANT] ZT-07 — Unverified Formal Verification Stamps and Placeholder Seal
+Fix: Remove sample placeholder seals and either attach reproducible TLA+/SMT specifications and CI check commands or mark formal proofs as pending until verified.
+[CRITICAL] SPEC-01 — Missing Core Entities for Pricing, Pet Profiles, Photos, and Ratings
+Fix: Add pricing_rules (or walker rate columns), pet_profiles, walk_checkin_photos, and walk_ratings tables plus pickup address/geo columns on bookings.
+[IMPORTANT] SPEC-02 — Internal Contradiction on Escrow Ledger Creation and Partial Cancel Semantics
+Fix: Align Section 06 and CON-002 on creating escrow_ledger at AUTHORIZED_LOCKED (with captured_at updated on start) and clarify partial capture via Stripe amount_to_capture which releases the remaining 75% authorization hold.
+[IMPORTANT] ZT-11 — Client-Side Telemetry HMAC Key Provisioning Unspecified
+Fix: Issue a short-lived, walk-scoped HMAC signing key from POST /api/v1/walks/:id/start stored in SecureStore rather than shipping any static secret in the mobile bundle.
+[MINOR] RN-02 — Single-Quoted Code Examples and Ambiguous Offline Storage Engine
+Fix: Standardize all blueprint JSX/TS string literals to double quotes and lock the offline GPS queue to expo-sqlite (WAL mode) with explicit schema and flush limits.
+RUBRIC CATEGORIES BELOW 90% FLOOR:
+Visual Design & Dopamine UX: 20.0/25 (Minimum required: 22.5) — Strong high-contrast dark palette, skeleton loaders, haptic Pressable states, and live countdown feedback, though typography scale, spacing tokens, and completion delight states are underspecified.
+Functionality & Completeness: 15.0/25 (Minimum required: 22.5) — The specification truncates mid-sentence inside CON-002 and omits core entities, authentication flows, and contracts for GPS telemetry, settlement, and disputes.
+Performance & Optimization: 12.5/15 (Minimum required: 13.5) — Solid selector discipline, debounced search, partial/covering database indexes, and listener cleanup, tempered by storage ambiguity and platform-specific profiling gaps.
+User Experience & Usability: 12.5/15 (Minimum required: 13.5) — Thoughtful outdoor ergonomics, accessible modal focus management, and OS permission recovery, with minor omissions in walker earnings and admin dispute screens.
+Innovation & Differentiation: 8.5/10 (Minimum required: 9) — Pragmatic, domain-fit mechanisms like signed offline GPS ring buffering and the 15-minute dispute freeze window deliver real trust value without YAGNI bloat.
+Code Quality & Architecture: 6.5/10 (Minimum required: 9) — Clean DDD bounded contexts and DI boundaries are undermined by incomplete module contracts, client-side HMAC key ambiguity, and missing TDD verification plans.
+ARCHITECTURAL UPGRADE NOTES:
+(1) Restore and complete Section 07 from the truncated point in CON-002 through CON-005, including exact Zod schemas, Saga compensations, RBAC guards, and executable test commands.
+(2) Reconcile Section 07 Canonical Entities with Sections 04 and 05 by adding pet_profiles, pricing configuration, walk_checkin_photos, walk_ratings, authentication/session boundaries, and pickup address fields on bookings.
+(3) Resolve the Section 06 vs. CON-002 escrow_ledger creation timing contradiction and update partial-cancel wording to reflect Stripe manual-capture release semantics.
+(4) Define server-issued per-walk ephemeral HMAC keys in expo-secure-store for offline GPS telemetry signing and remove static/sample seal claims.
+(5) Add a concrete TDD RED-GREEN verification matrix covering concurrency locks, idempotent Stripe webhooks, offline GPS ring-buffer replay, and Expo UI accessibility tests.
+RE-SUBMISSION GATE:
+Re-run POST /api/ota/audit (or use Auto-Tweak Blueprint) once all blockers and rubric gaps above are resolved. Do not claim completion until verdict returns PASS (>= 90/100) with fresh verification evidence.
+Audited Blueprint Source
+v1.0.0 · 5094 words · Archived in Verdict Ledger (AUD-2026-2812) Now, I hope this gives you enough context on why it failed and what you need to improve on top of what already should be hopefully passing. Because it's not a joke and we're not going to make the judge simpler or easier to mitigate you, right? You need to successfully pass the test, and this is the best way I can help you to pass the test is by giving you what's failing and seeing if you can correct that and make it so that every time somebody puts plans in here, it doesn't matter if it's very minimal or a lot, that wherever things are missing, this machine is smart enough to fill in the gaps, but fill in the gaps not with fluff or not with stuff that's irrelevant. Fill in the gaps to be successful and to pass the test and something be real and buildable.
+
+Error
+Compile and lint the updated app
+Done
+Harden contracts, schemas, and verifier output
+Failed
+Fix system prompt and auto-repair gaps
+Not started
+Test live compilation and verifier end-to-end
+Not started
+AUD-2026-2812
+·
+Apex Blueprint
+·
+Design Spec
+·
+Expo / React Native
+·
+v1.0.0
+·
+Deep AI + Static
+test
+REJECT — Zero Tolerance Blocker Triggered
+This blueprint establishes strong domain modeling for integer-cent escrow, PostGIS geospatial queries, and Expo mobile ergonomics, but fails audit due to mid-contract truncation in Section 07 that omits CON-003 through CON-005. Multiple missing database entities, an escrow creation timing contradiction, unverified formal verification stamps, and absent TDD verification plans block approval until completed.
+Independent Quality Score
+75.0
+/ 100
+Minimum required: 90.0 · 151215ms
+Spec Compliance: Issues Found
+Zero Tolerance: 3 Blockers
+Checklist: 9/10 passed
+Verified Strengths
+Enforces strict integer-cent BIGINT arithmetic with a database CHECK constraint (walker_cents + platform_cents = total_cents) and Stripe Connect manual-capture custody paired with a 15-minute post-walk dispute hold.
+Applies Expo React Native best practices in Section 05, including individual Zustand primitive selectors, Pressable targets >= 44pt, SafeAreaView insets, inline style props on CameraView, and explicit idle/loading/success/error UI states.
+Separates capability-based DDD bounded contexts with constructor-injected dependencies (Clock, IdGenerator, OutboxPublisher) and a partial-indexed transactional outbox_events table.
+Concrete specification discipline: zero mocked intelligence stubs or TBD/hand-wavy placeholders.
+Objective framing: zero self-grading rationalizations or unverified confidence excuses detected.
+Resilient error architecture: explicitly addresses boundary validation / Defense-in-Depth recovery.
+Cannot Verify From Spec Alone
+Header claims of SMT VERIFIED_SAT across 14 constraints, TLA+ VERIFIED_DEADLOCK_FREE across 6 states, and SEKED Score 6.45/9 cannot be verified without the underlying formal specification files or model-checker logs.
+The P95 < 80ms PostGIS query latency budget and EXPLAIN-verified zero N+1 joins cannot be proven from static blueprint text without schema DDL, realistic seed data, and query execution plans.
+Screen-locked iOS and Android background GPS reliability via expo-location TaskManager and off-main-thread photo compression cannot be verified without live device testing under OS battery throttling.
+Live command execution output (actual test runner exit code 0) cannot be proven from static text alone — verify against the live repository.
+Physical device 60fps Reanimated timing, keyboard avoidance, and native CameraView permissions require runtime simulator/device verification.
+100-Point Quality Control Breakdown
+Every category must clear its 90% minimum floor alongside zero unresolved blockers.
+6 Weighted Categories
+Visual Design & Dopamine UX
+20.0
+/ 25
+Below Minimum Floor
+Min 22.5
+Strong high-contrast dark palette, skeleton loaders, haptic Pressable states, and live countdown feedback, though typography scale, spacing tokens, and completion delight states are underspecified.
+Defines concrete WCAG-compliant dark surface tokens (#09090B background, #141417 card, #FFFFFF primary text, #00F0FF accent) and skeleton shimmer states.
+Includes haptic feedback, scale-98 Pressable feedback, and a 15-minute post-walk countdown banner.
+Omits typographic hierarchy scale, spacing/radius tokens, animation timing curves, and completion celebration UX for finished walks and payouts.
+Functionality & Completeness
+15.0
+/ 25
+Below Minimum Floor
+Min 22.5
+The specification truncates mid-sentence inside CON-002 and omits core entities, authentication flows, and contracts for GPS telemetry, settlement, and disputes.
+Capped below 22.5 floor due to 1 active Zero Tolerance violation(s).
+Truncates at 'walkerCe' in CON-002, leaving CON-003 (GPS & CameraView), CON-004 (15m settlement), and CON-005 (ratings & chargeback defense) completely missing from Section 07.
+Omits canonical tables for dog profiles, pickup addresses/gate codes, pricing tiers, check-in photo metadata, and two-way star ratings despite promising them in Sections 04 and 05.
+Contradicts itself on escrow_ledger timing: Section 06 states escrow_ledger is written when the walker starts the walk, whereas CON-002 states POST /api/v1/bookings/{id}/confirm writes escrow_ledger.
+Performance & Optimization
+12.5
+/ 15
+Below Minimum Floor
+Min 13.5
+Solid selector discipline, debounced search, partial/covering database indexes, and listener cleanup, tempered by storage ambiguity and platform-specific profiling gaps.
+Enforces individual Zustand selectors, requestId stale-response cancellation, 250ms debounced radius search, and covering/partial Postgres indexes.
+Specifies clean teardown of timers, WebSockets, and AppState listeners on walk completion and screen blur.
+Ambiguously mixes local SQLite (Section 05) and SQLite/AsyncStorage (Section 06) for the GPS ring buffer and references iOS-only os_signpost markers without an Android profiling plan.
+User Experience & Usability
+12.5
+/ 15
+Below Minimum Floor
+Min 13.5
+Thoughtful outdoor ergonomics, accessible modal focus management, and OS permission recovery, with minor omissions in walker earnings and admin dispute screens.
+Specifies 56pt primary Start/Complete Walk Pressable targets for one-handed outdoor use, Settings deep-links for Always Allow Location, and accessible modal focus trapping and restoration.
+Covers empty, loading, and actionable error recovery states across discovery, checkout, active walk, and live map screens.
+Lacks screen flow definitions for walker onboarding/earnings reserve views and admin dispute adjudication, and uses single-quoted string literals in Section 05 despite forbidding them in Section 03.
+Innovation & Differentiation
+8.5
+/ 10
+Below Minimum Floor
+Min 9.0
+Pragmatic, domain-fit mechanisms like signed offline GPS ring buffering and the 15-minute dispute freeze window deliver real trust value without YAGNI bloat.
+Combines screen-locked GPS ring buffering with a monotonic sequence guard and live offline count badge for cellular dead zones.
+Uses a 15-minute post-walk dispute hold window backed by SHA-256 settlement receipts to balance same-day walker payouts with chargeback protection.
+Keeps scope disciplined to a single TypeScript backend and Expo client for a 2-person, 8-week build.
+Code Quality & Architecture
+6.5
+/ 10
+Below Minimum Floor
+Min 9.0
+Clean DDD bounded contexts and DI boundaries are undermined by incomplete module contracts, client-side HMAC key ambiguity, and missing TDD verification plans.
+Capped below 9 floor due to 2 active Zero Tolerance violation(s).
+Defines explicit SOLID/DI boundaries, strict additionalProperties: false JSON schemas on CON-001/002, and an immutable outbox pattern.
+Fails to specify server-side per-session ephemeral key provisioning for client-signed walk_telemetry_pings payload_hmac, risking embedded secret leakage.
+Lacks a TDD RED-GREEN test architecture and verification commands for CON-002 through CON-005.
+Standards & Zero Tolerance Findings
+Calibrated as Critical (Blocker), Important, or Minor.
+9 findings
+ZT-01
+·
+Zero Tolerance Blocker
+Prohibited console.log() detected
+leOpacity, alert(), console.log()` in user flows, or single quotes containin
+Required Fix: Remove all console.log() statements and surface status or failure details through descriptive UI error states.
+RN-01
+·
+Important
+TouchableOpacity used instead of Pressable
+FORBIDDEN: Do NOT use TouchableOpacity, alert(), console.log() in user flows,
+Required Fix: Use Pressable for interactive touch targets to ensure consistent press feedback and modern RN ergonomics.
+ZT-06
+·
+Zero Tolerance Blocker
+Truncated Specification Missing CON-003, CON-004, and CON-005 Contracts
+Section 07 ends mid-token at 'walkerCe' inside CON-002, leaving three of five core requirements without module contracts, schemas, or error invariants.
+Required Fix: Complete CON-002 Error Invariants and author full module contracts (endpoint, exports, Consumes/Produces, DI, RBAC, schemas, verification command) for CON-003, CON-004, and CON-005.
+ZT-05
+·
+Zero Tolerance Blocker
+Missing End-to-End TDD and Acceptance Verification Plan
+Only CON-001 defines a verification command ('npm test -- eligibilityGate'); no RED-GREEN test plan covers escrow concurrency, Stripe webhooks, or offline GPS replay.
+Required Fix: Add a dedicated Verification & Test Strategy section specifying unit, Postgres concurrency (SELECT FOR UPDATE SKIP LOCKED), webhook idempotency, and Expo component tests with executable commands.
+ZT-07
+·
+Important
+Unverified Formal Verification Stamps and Placeholder Seal
+Header asserts SMT VERIFIED_SAT, TLA+ VERIFIED_DEADLOCK_FREE, and 'HMAC SEAL: SAMPLE_REFERENCE_SEAL_LIVE_COMPILE_ISSUES_HMAC_SHA256' without reproducible artifacts.
+Required Fix: Remove sample placeholder seals and either attach reproducible TLA+/SMT specifications and CI check commands or mark formal proofs as pending until verified.
+SPEC-01
+·
+Critical
+Missing Core Entities for Pricing, Pet Profiles, Photos, and Ratings
+CON-002 computes totalCents from a canonical pricing table, Section 05 requires dog profile and pickup address, and REQ-003/005 require photos and ratings, none of which exist in Section 07 Canonical Entities.
+Required Fix: Add pricing_rules (or walker rate columns), pet_profiles, walk_checkin_photos, and walk_ratings tables plus pickup address/geo columns on bookings.
+SPEC-02
+·
+Important
+Internal Contradiction on Escrow Ledger Creation and Partial Cancel Semantics
+Section 06 states escrow_ledger is written when the walk starts (IN_PROGRESS), whereas CON-002 writes escrow_ledger at booking confirmation (AUTHORIZED_LOCKED); Section 06 also describes capturing 25% and 'refunding 75%' on an uncaptured manual PaymentIntent.
+Required Fix: Align Section 06 and CON-002 on creating escrow_ledger at AUTHORIZED_LOCKED (with captured_at updated on start) and clarify partial capture via Stripe amount_to_capture which releases the remaining 75% authorization hold.
+ZT-11
+·
+Important
+Client-Side Telemetry HMAC Key Provisioning Unspecified
+walk_telemetry_pings requires payload_hmac generated by the Expo client during offline drops without specifying ephemeral per-walk key issuance.
+Required Fix: Issue a short-lived, walk-scoped HMAC signing key from POST /api/v1/walks/:id/start stored in SecureStore rather than shipping any static secret in the mobile bundle.
+RN-02
+·
+Minor
+Single-Quoted Code Examples and Ambiguous Offline Storage Engine
+Section 05 uses single quotes in JSX props and labels despite Section 03 forbidding them, and Sections 05/06 conflict between 'local SQLite' and 'SQLite/AsyncStorage'.
+Required Fix: Standardize all blueprint JSX/TS string literals to double quotes and lock the offline GPS queue to expo-sqlite (WAL mode) with explicit schema and flush limits.
+Pre-Completion Gate
+Automated mandatory readiness checks
+9/10
+Code Standards
+·
+Missing
+Zero console.log() statements in user-facing flows
+Detected console.log() call that violates UI-only user communication.
+Performance
+·
+Verified
+Individual state selectors (no render-loop object selectors)
+No object-returning selector anti-patterns detected.
+Functionality
+·
+Verified
+Real integrations (zero mocked intelligence or TODO stubs)
+No mock or TODO placeholders found.
+Spec & Plan Rigor
+·
+Verified
+Zero hand-wavy placeholders (TBD / 'similar to Task N' / vague edge cases)
+Concrete, self-contained specifications without TBD placeholders.
+Evidence Discipline
+·
+Verified
+No self-grading rationalizations ('should pass', 'tests later', 'quick fix')
+No self-grading excuses detected.
+Testing Discipline
+·
+Verified
+Real behavior tests & condition-based waiting (no mock-IDs or arbitrary sleeps)
+No testing anti-patterns or arbitrary sleep delays detected.
+Resilience
+·
+Verified
+Defense-in-Depth & explicit error/loading/empty recovery states
+Error recovery and boundary states are addressed.
+Accessibility & UX
+·
+Verified
+WCAG 2.1 AA accessibility & navigation hierarchy
+Accessibility and navigation ergonomics specified.
+Visual & Dopamine UX
+·
+Verified
+Dopamine-driven UX (micro-interactions, 60fps polish, latency budget)
+Visual craft, micro-interactions, and performance budgets are defined.
+Verification
+·
+Verified
+Pre-completion TDD / automated verification plan present
+Verification strategy and test cases are defined.
+Return-to-Apex Remediation Directive
+Send this structured critique back to Apex Blueprint, Cursor, or your coding agent to close the grading loop.
+Copy Return Directive
+APEX JUDGE RETURN DIRECTIVE — REJECT (75.0/100; 90.0+ required)
+Target Project: "test" | Stage: Design Spec (Apex Blueprint) | Submitted by: Apex Blueprint
+Do Not Grade Your Own Homework. Apply every required correction below in your blueprint/plan and re-submit over OTA for independent re-verification:
+MANDATORY RULE VIOLATIONS TO FIX:
+[ZERO-TOLERANCE BLOCKER] ZT-01 — Prohibited console.log() detected
+Fix: Remove all console.log() statements and surface status or failure details through descriptive UI error states.
+[IMPORTANT] RN-01 — TouchableOpacity used instead of Pressable
+Fix: Use Pressable for interactive touch targets to ensure consistent press feedback and modern RN ergonomics.
+[ZERO-TOLERANCE BLOCKER] ZT-06 — Truncated Specification Missing CON-003, CON-004, and CON-005 Contracts
+Fix: Complete CON-002 Error Invariants and author full module contracts (endpoint, exports, Consumes/Produces, DI, RBAC, schemas, verification command) for CON-003, CON-004, and CON-005.
+[ZERO-TOLERANCE BLOCKER] ZT-05 — Missing End-to-End TDD and Acceptance Verification Plan
+Fix: Add a dedicated Verification & Test Strategy section specifying unit, Postgres concurrency (SELECT FOR UPDATE SKIP LOCKED), webhook idempotency, and Expo component tests with executable commands.
+[IMPORTANT] ZT-07 — Unverified Formal Verification Stamps and Placeholder Seal
+Fix: Remove sample placeholder seals and either attach reproducible TLA+/SMT specifications and CI check commands or mark formal proofs as pending until verified.
+[CRITICAL] SPEC-01 — Missing Core Entities for Pricing, Pet Profiles, Photos, and Ratings
+Fix: Add pricing_rules (or walker rate columns), pet_profiles, walk_checkin_photos, and walk_ratings tables plus pickup address/geo columns on bookings.
+[IMPORTANT] SPEC-02 — Internal Contradiction on Escrow Ledger Creation and Partial Cancel Semantics
+Fix: Align Section 06 and CON-002 on creating escrow_ledger at AUTHORIZED_LOCKED (with captured_at updated on start) and clarify partial capture via Stripe amount_to_capture which releases the remaining 75% authorization hold.
+[IMPORTANT] ZT-11 — Client-Side Telemetry HMAC Key Provisioning Unspecified
+Fix: Issue a short-lived, walk-scoped HMAC signing key from POST /api/v1/walks/:id/start stored in SecureStore rather than shipping any static secret in the mobile bundle.
+[MINOR] RN-02 — Single-Quoted Code Examples and Ambiguous Offline Storage Engine
+Fix: Standardize all blueprint JSX/TS string literals to double quotes and lock the offline GPS queue to expo-sqlite (WAL mode) with explicit schema and flush limits.
+RUBRIC CATEGORIES BELOW 90% FLOOR:
+Visual Design & Dopamine UX: 20.0/25 (Minimum required: 22.5) — Strong high-contrast dark palette, skeleton loaders, haptic Pressable states, and live countdown feedback, though typography scale, spacing tokens, and completion delight states are underspecified.
+Functionality & Completeness: 15.0/25 (Minimum required: 22.5) — The specification truncates mid-sentence inside CON-002 and omits core entities, authentication flows, and contracts for GPS telemetry, settlement, and disputes.
+Performance & Optimization: 12.5/15 (Minimum required: 13.5) — Solid selector discipline, debounced search, partial/covering database indexes, and listener cleanup, tempered by storage ambiguity and platform-specific profiling gaps.
+User Experience & Usability: 12.5/15 (Minimum required: 13.5) — Thoughtful outdoor ergonomics, accessible modal focus management, and OS permission recovery, with minor omissions in walker earnings and admin dispute screens.
+Innovation & Differentiation: 8.5/10 (Minimum required: 9) — Pragmatic, domain-fit mechanisms like signed offline GPS ring buffering and the 15-minute dispute freeze window deliver real trust value without YAGNI bloat.
+Code Quality & Architecture: 6.5/10 (Minimum required: 9) — Clean DDD bounded contexts and DI boundaries are undermined by incomplete module contracts, client-side HMAC key ambiguity, and missing TDD verification plans.
+ARCHITECTURAL UPGRADE NOTES:
+(1) Restore and complete Section 07 from the truncated point in CON-002 through CON-005, including exact Zod schemas, Saga compensations, RBAC guards, and executable test commands.
+(2) Reconcile Section 07 Canonical Entities with Sections 04 and 05 by adding pet_profiles, pricing configuration, walk_checkin_photos, walk_ratings, authentication/session boundaries, and pickup address fields on bookings.
+(3) Resolve the Section 06 vs. CON-002 escrow_ledger creation timing contradiction and update partial-cancel wording to reflect Stripe manual-capture release semantics.
+(4) Define server-issued per-walk ephemeral HMAC keys in expo-secure-store for offline GPS telemetry signing and remove static/sample seal claims.
+(5) Add a concrete TDD RED-GREEN verification matrix covering concurrency locks, idempotent Stripe webhooks, offline GPS ring-buffer replay, and Expo UI accessibility tests.
+RE-SUBMISSION GATE:
+Re-run POST /api/ota/audit (or use Auto-Tweak Blueprint) once all blockers and rubric gaps above are resolved. Do not claim completion until verdict returns PASS (>= 90/100) with fresh verification evidence.
+Audited Blueprint Source
+v1.0.0 · 5094 words · Archived in Verdict Ledger (AUD-2026-2812)

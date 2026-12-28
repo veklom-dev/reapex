@@ -1,0 +1,1414 @@
+[
+  {
+    "receiptId": "rcpt-39f8e2fa85d3f8df",
+    "sessionId": "conv-a18e5add-6ae",
+    "planHash": "8f4e2a9c1b7d3056a2c4f8e910d3b6a7c8e9f0123456789abcdef01234567890",
+    "blueprintId": "bp-8f4e2a9c1b7d",
+    "rfc8785Digest": "0317aa0712ebd746a9b9321f2e56f431d461b611896017a359f332178cdba7fd",
+    "targetStack": "react-native-expo",
+    "x402LeaseId": "lease-5add-6ae",
+    "verifiedAt": "2026-12-21T10:15:29.242Z",
+    "issuedAt": "2026-12-21T10:15:29.247Z",
+    "hmacSignature": "b1eb2d5116e4faa62a17e08b07b2290712c27c58d4bac7c28fde51532363d1f3",
+    "artifactsCount": 17,
+    "fileManifest": [
+      {
+        "path": "README_IDE_START.md",
+        "bytes": 729,
+        "sha256": "9143d3799aa667721049673fb79a23a86f24609f2ad2bc69db12fd2e44093be3"
+      },
+      {
+        "path": "BUSINESS_PLAN.md",
+        "bytes": 1129,
+        "sha256": "f17c8eab82068666c0793abbbb2efaebad28c08d5e94eb41153d0de609cdccd7"
+      },
+      {
+        "path": "QUALITY_GATE.md",
+        "bytes": 1779,
+        "sha256": "db7f7abfc7fa43bfb730a646503e5c7156edc0e27b79b9a8081c181fb8c5299f"
+      },
+      {
+        "path": "HUMAN_BLUEPRINT.md",
+        "bytes": 11769,
+        "sha256": "d077e585bbbfea07fdaf154e9cdb134ae770e95ef03bc5f1ef1312383e2ad75f"
+      },
+      {
+        "path": "AGENTS.md",
+        "bytes": 17854,
+        "sha256": "d18381871c9d7228576c4130298b8cf5dc66ff249785ec6f0235f2f540ac7e59"
+      },
+      {
+        "path": "m2m/plan-ir.json",
+        "bytes": 39195,
+        "sha256": "02d89a7dea5ca52f6bdd6f7629ea4910ab23630cd297afb472e84f317d323cf2"
+      },
+      {
+        "path": "m2m/parity-matrix.json",
+        "bytes": 3110,
+        "sha256": "d7a1d162e282eb494f8886f8131a0ade79fca503e6309ab65c48cdb7fb69dd85"
+      },
+      {
+        "path": "formal/plan-invariants.smt2",
+        "bytes": 416,
+        "sha256": "d2b0e9493dbff28083a3899478cc0df0c844d69438d0acc7ec96fb2339a5228c"
+      },
+      {
+        "path": "formal/StateMachine.tla",
+        "bytes": 265,
+        "sha256": "f6a78d3eede01d1cad7ef84cc10da418e7e908ee3c0cfc567c445949e2ece7f8"
+      },
+      {
+        "path": "m2m/apex-judge-evidence.json",
+        "bytes": 8181,
+        "sha256": "edf175e461c4ed71f2660d52bc62455f2a5a738675c0a3365bc8c36fd2a15c6a"
+      },
+      {
+        "path": "00_workspace_manifest/official-blueprint-certificate.json",
+        "bytes": 1711,
+        "sha256": "dc7e1714ac36f00c72107586662fc8c2fc160e437105064e4caf7c6d6f8b69a5"
+      },
+      {
+        "path": "00_workspace_manifest/export-truthfulness-manifest.json",
+        "bytes": 582,
+        "sha256": "0b1faf02995dd3b9550615743e46c360cb47c8db23c6b870de430e11ac239abf"
+      },
+      {
+        "path": "blueprint.ir.json",
+        "bytes": 26275,
+        "sha256": "daf2be89890e4e1b0c226935e75d837bb0460ba146c7a6d6b38ccadacd4b6f7d"
+      },
+      {
+        "path": "BLUEPRINT.human.md",
+        "bytes": 12635,
+        "sha256": "f579a31d52199a8d5590b6f687b19536df872ead6b30bd8d4a4200ab25e204be"
+      },
+      {
+        "path": "BLUEPRINT.agent.json",
+        "bytes": 25855,
+        "sha256": "ac24b652650f3d83f86181a963fc4a2eba7314f1014a7698b9d561f2e02e6d1f"
+      },
+      {
+        "path": "blueprint.verify.ts",
+        "bytes": 4741,
+        "sha256": "22cb07298f83d380878efdd3d4da261175334689932ed0a650ff9fa3dfcd48ff"
+      },
+      {
+        "path": "plan.txt",
+        "bytes": 37204,
+        "sha256": "7c5d1cb5d460f2c24c13ac25c43889b9d7e1961ca559d476a0c6cad339837bf0"
+      }
+    ]
+  },
+  {
+    "receiptId": "rcpt-69293031cf280408",
+    "sessionId": "conv-6c6ce451-36d",
+    "planHash": "8f4e2a9c1b7d3056a2c4f8e910d3b6a7c8e9f0123456789abcdef01234567890",
+    "blueprintId": "bp-8f4e2a9c1b7d",
+    "rfc8785Digest": "0317aa0712ebd746a9b9321f2e56f431d461b611896017a359f332178cdba7fd",
+    "targetStack": "react-native-expo",
+    "x402LeaseId": "lease-e451-36d",
+    "verifiedAt": "2026-12-21T10:19:17.016Z",
+    "issuedAt": "2026-12-21T10:19:17.021Z",
+    "hmacSignature": "98e83df719189bc429fecf84c6c66bb725c2ec079cb016e999619442d34d44a0",
+    "artifactsCount": 17,
+    "fileManifest": [
+      {
+        "path": "README_IDE_START.md",
+        "bytes": 729,
+        "sha256": "9143d3799aa667721049673fb79a23a86f24609f2ad2bc69db12fd2e44093be3"
+      },
+      {
+        "path": "BUSINESS_PLAN.md",
+        "bytes": 1129,
+        "sha256": "f17c8eab82068666c0793abbbb2efaebad28c08d5e94eb41153d0de609cdccd7"
+      },
+      {
+        "path": "QUALITY_GATE.md",
+        "bytes": 1779,
+        "sha256": "db7f7abfc7fa43bfb730a646503e5c7156edc0e27b79b9a8081c181fb8c5299f"
+      },
+      {
+        "path": "HUMAN_BLUEPRINT.md",
+        "bytes": 11769,
+        "sha256": "d077e585bbbfea07fdaf154e9cdb134ae770e95ef03bc5f1ef1312383e2ad75f"
+      },
+      {
+        "path": "AGENTS.md",
+        "bytes": 17854,
+        "sha256": "d18381871c9d7228576c4130298b8cf5dc66ff249785ec6f0235f2f540ac7e59"
+      },
+      {
+        "path": "m2m/plan-ir.json",
+        "bytes": 39195,
+        "sha256": "02d89a7dea5ca52f6bdd6f7629ea4910ab23630cd297afb472e84f317d323cf2"
+      },
+      {
+        "path": "m2m/parity-matrix.json",
+        "bytes": 3110,
+        "sha256": "d7a1d162e282eb494f8886f8131a0ade79fca503e6309ab65c48cdb7fb69dd85"
+      },
+      {
+        "path": "formal/plan-invariants.smt2",
+        "bytes": 416,
+        "sha256": "d2b0e9493dbff28083a3899478cc0df0c844d69438d0acc7ec96fb2339a5228c"
+      },
+      {
+        "path": "formal/StateMachine.tla",
+        "bytes": 265,
+        "sha256": "f6a78d3eede01d1cad7ef84cc10da418e7e908ee3c0cfc567c445949e2ece7f8"
+      },
+      {
+        "path": "m2m/apex-judge-evidence.json",
+        "bytes": 8181,
+        "sha256": "edf175e461c4ed71f2660d52bc62455f2a5a738675c0a3365bc8c36fd2a15c6a"
+      },
+      {
+        "path": "00_workspace_manifest/official-blueprint-certificate.json",
+        "bytes": 1711,
+        "sha256": "dc7e1714ac36f00c72107586662fc8c2fc160e437105064e4caf7c6d6f8b69a5"
+      },
+      {
+        "path": "00_workspace_manifest/export-truthfulness-manifest.json",
+        "bytes": 582,
+        "sha256": "0b1faf02995dd3b9550615743e46c360cb47c8db23c6b870de430e11ac239abf"
+      },
+      {
+        "path": "blueprint.ir.json",
+        "bytes": 26275,
+        "sha256": "daf2be89890e4e1b0c226935e75d837bb0460ba146c7a6d6b38ccadacd4b6f7d"
+      },
+      {
+        "path": "BLUEPRINT.human.md",
+        "bytes": 12635,
+        "sha256": "f579a31d52199a8d5590b6f687b19536df872ead6b30bd8d4a4200ab25e204be"
+      },
+      {
+        "path": "BLUEPRINT.agent.json",
+        "bytes": 25855,
+        "sha256": "ac24b652650f3d83f86181a963fc4a2eba7314f1014a7698b9d561f2e02e6d1f"
+      },
+      {
+        "path": "blueprint.verify.ts",
+        "bytes": 4741,
+        "sha256": "22cb07298f83d380878efdd3d4da261175334689932ed0a650ff9fa3dfcd48ff"
+      },
+      {
+        "path": "plan.txt",
+        "bytes": 37204,
+        "sha256": "7c5d1cb5d460f2c24c13ac25c43889b9d7e1961ca559d476a0c6cad339837bf0"
+      }
+    ]
+  },
+  {
+    "receiptId": "rcpt-013096722cb609b3",
+    "sessionId": "conv-33bcc427-754",
+    "planHash": "8f4e2a9c1b7d3056a2c4f8e910d3b6a7c8e9f0123456789abcdef01234567890",
+    "blueprintId": "bp-8f4e2a9c1b7d",
+    "rfc8785Digest": "0317aa0712ebd746a9b9321f2e56f431d461b611896017a359f332178cdba7fd",
+    "targetStack": "react-native-expo",
+    "x402LeaseId": "lease-c427-754",
+    "verifiedAt": "2026-12-21T10:20:04.829Z",
+    "issuedAt": "2026-12-21T10:20:04.833Z",
+    "hmacSignature": "8b6a9da59efbba4a87a9e1eb841b6a6bdc3ba0974577ed3bbf909fd5cfcb74c7",
+    "artifactsCount": 17,
+    "fileManifest": [
+      {
+        "path": "README_IDE_START.md",
+        "bytes": 729,
+        "sha256": "9143d3799aa667721049673fb79a23a86f24609f2ad2bc69db12fd2e44093be3"
+      },
+      {
+        "path": "BUSINESS_PLAN.md",
+        "bytes": 1129,
+        "sha256": "f17c8eab82068666c0793abbbb2efaebad28c08d5e94eb41153d0de609cdccd7"
+      },
+      {
+        "path": "QUALITY_GATE.md",
+        "bytes": 1779,
+        "sha256": "db7f7abfc7fa43bfb730a646503e5c7156edc0e27b79b9a8081c181fb8c5299f"
+      },
+      {
+        "path": "HUMAN_BLUEPRINT.md",
+        "bytes": 11769,
+        "sha256": "d077e585bbbfea07fdaf154e9cdb134ae770e95ef03bc5f1ef1312383e2ad75f"
+      },
+      {
+        "path": "AGENTS.md",
+        "bytes": 17854,
+        "sha256": "d18381871c9d7228576c4130298b8cf5dc66ff249785ec6f0235f2f540ac7e59"
+      },
+      {
+        "path": "m2m/plan-ir.json",
+        "bytes": 39195,
+        "sha256": "02d89a7dea5ca52f6bdd6f7629ea4910ab23630cd297afb472e84f317d323cf2"
+      },
+      {
+        "path": "m2m/parity-matrix.json",
+        "bytes": 3110,
+        "sha256": "d7a1d162e282eb494f8886f8131a0ade79fca503e6309ab65c48cdb7fb69dd85"
+      },
+      {
+        "path": "formal/plan-invariants.smt2",
+        "bytes": 416,
+        "sha256": "d2b0e9493dbff28083a3899478cc0df0c844d69438d0acc7ec96fb2339a5228c"
+      },
+      {
+        "path": "formal/StateMachine.tla",
+        "bytes": 265,
+        "sha256": "f6a78d3eede01d1cad7ef84cc10da418e7e908ee3c0cfc567c445949e2ece7f8"
+      },
+      {
+        "path": "m2m/apex-judge-evidence.json",
+        "bytes": 8181,
+        "sha256": "edf175e461c4ed71f2660d52bc62455f2a5a738675c0a3365bc8c36fd2a15c6a"
+      },
+      {
+        "path": "00_workspace_manifest/official-blueprint-certificate.json",
+        "bytes": 1711,
+        "sha256": "dc7e1714ac36f00c72107586662fc8c2fc160e437105064e4caf7c6d6f8b69a5"
+      },
+      {
+        "path": "00_workspace_manifest/export-truthfulness-manifest.json",
+        "bytes": 582,
+        "sha256": "0b1faf02995dd3b9550615743e46c360cb47c8db23c6b870de430e11ac239abf"
+      },
+      {
+        "path": "blueprint.ir.json",
+        "bytes": 26275,
+        "sha256": "daf2be89890e4e1b0c226935e75d837bb0460ba146c7a6d6b38ccadacd4b6f7d"
+      },
+      {
+        "path": "BLUEPRINT.human.md",
+        "bytes": 12635,
+        "sha256": "f579a31d52199a8d5590b6f687b19536df872ead6b30bd8d4a4200ab25e204be"
+      },
+      {
+        "path": "BLUEPRINT.agent.json",
+        "bytes": 25855,
+        "sha256": "ac24b652650f3d83f86181a963fc4a2eba7314f1014a7698b9d561f2e02e6d1f"
+      },
+      {
+        "path": "blueprint.verify.ts",
+        "bytes": 4741,
+        "sha256": "22cb07298f83d380878efdd3d4da261175334689932ed0a650ff9fa3dfcd48ff"
+      },
+      {
+        "path": "plan.txt",
+        "bytes": 37204,
+        "sha256": "7c5d1cb5d460f2c24c13ac25c43889b9d7e1961ca559d476a0c6cad339837bf0"
+      }
+    ]
+  },
+  {
+    "receiptId": "rcpt-80c2e59795ca98e6",
+    "sessionId": "conv-0999158d-343",
+    "planHash": "8f4e2a9c1b7d3056a2c4f8e910d3b6a7c8e9f0123456789abcdef01234567890",
+    "blueprintId": "bp-8f4e2a9c1b7d",
+    "rfc8785Digest": "0317aa0712ebd746a9b9321f2e56f431d461b611896017a359f332178cdba7fd",
+    "targetStack": "react-native-expo",
+    "x402LeaseId": "lease-158d-343",
+    "verifiedAt": "2026-12-21T10:54:15.143Z",
+    "issuedAt": "2026-12-21T10:54:15.148Z",
+    "hmacSignature": "290d38bd4635fda541a010a794fd312e45faeaba9bb76adcca63fa5d3eeb4a2e",
+    "artifactsCount": 17,
+    "fileManifest": [
+      {
+        "path": "README_IDE_START.md",
+        "bytes": 729,
+        "sha256": "9143d3799aa667721049673fb79a23a86f24609f2ad2bc69db12fd2e44093be3"
+      },
+      {
+        "path": "BUSINESS_PLAN.md",
+        "bytes": 1129,
+        "sha256": "f17c8eab82068666c0793abbbb2efaebad28c08d5e94eb41153d0de609cdccd7"
+      },
+      {
+        "path": "QUALITY_GATE.md",
+        "bytes": 1779,
+        "sha256": "db7f7abfc7fa43bfb730a646503e5c7156edc0e27b79b9a8081c181fb8c5299f"
+      },
+      {
+        "path": "HUMAN_BLUEPRINT.md",
+        "bytes": 11769,
+        "sha256": "d077e585bbbfea07fdaf154e9cdb134ae770e95ef03bc5f1ef1312383e2ad75f"
+      },
+      {
+        "path": "AGENTS.md",
+        "bytes": 17854,
+        "sha256": "d18381871c9d7228576c4130298b8cf5dc66ff249785ec6f0235f2f540ac7e59"
+      },
+      {
+        "path": "m2m/plan-ir.json",
+        "bytes": 39195,
+        "sha256": "02d89a7dea5ca52f6bdd6f7629ea4910ab23630cd297afb472e84f317d323cf2"
+      },
+      {
+        "path": "m2m/parity-matrix.json",
+        "bytes": 3110,
+        "sha256": "d7a1d162e282eb494f8886f8131a0ade79fca503e6309ab65c48cdb7fb69dd85"
+      },
+      {
+        "path": "formal/plan-invariants.smt2",
+        "bytes": 416,
+        "sha256": "d2b0e9493dbff28083a3899478cc0df0c844d69438d0acc7ec96fb2339a5228c"
+      },
+      {
+        "path": "formal/StateMachine.tla",
+        "bytes": 265,
+        "sha256": "f6a78d3eede01d1cad7ef84cc10da418e7e908ee3c0cfc567c445949e2ece7f8"
+      },
+      {
+        "path": "m2m/apex-judge-evidence.json",
+        "bytes": 8181,
+        "sha256": "edf175e461c4ed71f2660d52bc62455f2a5a738675c0a3365bc8c36fd2a15c6a"
+      },
+      {
+        "path": "00_workspace_manifest/official-blueprint-certificate.json",
+        "bytes": 1711,
+        "sha256": "dc7e1714ac36f00c72107586662fc8c2fc160e437105064e4caf7c6d6f8b69a5"
+      },
+      {
+        "path": "00_workspace_manifest/export-truthfulness-manifest.json",
+        "bytes": 582,
+        "sha256": "0b1faf02995dd3b9550615743e46c360cb47c8db23c6b870de430e11ac239abf"
+      },
+      {
+        "path": "blueprint.ir.json",
+        "bytes": 26275,
+        "sha256": "daf2be89890e4e1b0c226935e75d837bb0460ba146c7a6d6b38ccadacd4b6f7d"
+      },
+      {
+        "path": "BLUEPRINT.human.md",
+        "bytes": 12635,
+        "sha256": "f579a31d52199a8d5590b6f687b19536df872ead6b30bd8d4a4200ab25e204be"
+      },
+      {
+        "path": "BLUEPRINT.agent.json",
+        "bytes": 25855,
+        "sha256": "ac24b652650f3d83f86181a963fc4a2eba7314f1014a7698b9d561f2e02e6d1f"
+      },
+      {
+        "path": "blueprint.verify.ts",
+        "bytes": 4741,
+        "sha256": "22cb07298f83d380878efdd3d4da261175334689932ed0a650ff9fa3dfcd48ff"
+      },
+      {
+        "path": "plan.txt",
+        "bytes": 37204,
+        "sha256": "7c5d1cb5d460f2c24c13ac25c43889b9d7e1961ca559d476a0c6cad339837bf0"
+      }
+    ]
+  },
+  {
+    "receiptId": "rcpt-24889fffbc115c97",
+    "sessionId": "conv-9e26e778-2d5",
+    "planHash": "8f4e2a9c1b7d3056a2c4f8e910d3b6a7c8e9f0123456789abcdef01234567890",
+    "blueprintId": "bp-8f4e2a9c1b7d",
+    "rfc8785Digest": "ebac26b3b8e22081d45485eb8185bd8f0c41cc28bd22553ca6cc47a6885308dc",
+    "targetStack": "react-native-expo",
+    "x402LeaseId": "lease-e778-2d5",
+    "verifiedAt": "2026-12-21T10:55:30.058Z",
+    "issuedAt": "2026-12-21T10:55:30.063Z",
+    "hmacSignature": "fcef336d667c6c5ffbc80605c96ddebc2adc0bec23a7f08c3ce6302d437fe369",
+    "artifactsCount": 17,
+    "fileManifest": [
+      {
+        "path": "README_IDE_START.md",
+        "bytes": 729,
+        "sha256": "9143d3799aa667721049673fb79a23a86f24609f2ad2bc69db12fd2e44093be3"
+      },
+      {
+        "path": "BUSINESS_PLAN.md",
+        "bytes": 1129,
+        "sha256": "f17c8eab82068666c0793abbbb2efaebad28c08d5e94eb41153d0de609cdccd7"
+      },
+      {
+        "path": "QUALITY_GATE.md",
+        "bytes": 1779,
+        "sha256": "db7f7abfc7fa43bfb730a646503e5c7156edc0e27b79b9a8081c181fb8c5299f"
+      },
+      {
+        "path": "HUMAN_BLUEPRINT.md",
+        "bytes": 11769,
+        "sha256": "d077e585bbbfea07fdaf154e9cdb134ae770e95ef03bc5f1ef1312383e2ad75f"
+      },
+      {
+        "path": "AGENTS.md",
+        "bytes": 17736,
+        "sha256": "01d22c0748eb63437e7e759453c19e09636c55ef9193f5c3114ba520427edc53"
+      },
+      {
+        "path": "m2m/plan-ir.json",
+        "bytes": 39924,
+        "sha256": "fddf3ee445e342cfd550db7a8d0a2d9a390a741379cab0a1de8f97417821b96d"
+      },
+      {
+        "path": "m2m/parity-matrix.json",
+        "bytes": 3110,
+        "sha256": "d7a1d162e282eb494f8886f8131a0ade79fca503e6309ab65c48cdb7fb69dd85"
+      },
+      {
+        "path": "formal/plan-invariants.smt2",
+        "bytes": 416,
+        "sha256": "d2b0e9493dbff28083a3899478cc0df0c844d69438d0acc7ec96fb2339a5228c"
+      },
+      {
+        "path": "formal/StateMachine.tla",
+        "bytes": 265,
+        "sha256": "f6a78d3eede01d1cad7ef84cc10da418e7e908ee3c0cfc567c445949e2ece7f8"
+      },
+      {
+        "path": "m2m/apex-judge-evidence.json",
+        "bytes": 8181,
+        "sha256": "edf175e461c4ed71f2660d52bc62455f2a5a738675c0a3365bc8c36fd2a15c6a"
+      },
+      {
+        "path": "00_workspace_manifest/official-blueprint-certificate.json",
+        "bytes": 1711,
+        "sha256": "dc7e1714ac36f00c72107586662fc8c2fc160e437105064e4caf7c6d6f8b69a5"
+      },
+      {
+        "path": "00_workspace_manifest/export-truthfulness-manifest.json",
+        "bytes": 582,
+        "sha256": "0b1faf02995dd3b9550615743e46c360cb47c8db23c6b870de430e11ac239abf"
+      },
+      {
+        "path": "blueprint.ir.json",
+        "bytes": 26977,
+        "sha256": "9a73a9c4759c7543faccefd1aa40a38700603d6145ab32f8edd6f49f371cbc27"
+      },
+      {
+        "path": "BLUEPRINT.human.md",
+        "bytes": 12517,
+        "sha256": "d4c8b55ca55bbdf1e02f843815b33e757b8eec1cd7daad2cf52c79d0e2fee5f1"
+      },
+      {
+        "path": "BLUEPRINT.agent.json",
+        "bytes": 26557,
+        "sha256": "907ff1b475a016599e16110139a8ec65c8e799f4bdd46192ddfb99e4617619a9"
+      },
+      {
+        "path": "blueprint.verify.ts",
+        "bytes": 4741,
+        "sha256": "22cb07298f83d380878efdd3d4da261175334689932ed0a650ff9fa3dfcd48ff"
+      },
+      {
+        "path": "plan.txt",
+        "bytes": 37655,
+        "sha256": "a44d06f83ea36781e12130dc2a3e8a2ecddc148df780193539a6541803fdaf81"
+      }
+    ]
+  },
+  {
+    "receiptId": "rcpt-bd6ec3eb4ed8331f",
+    "sessionId": "conv-878efa92-949",
+    "planHash": "8f4e2a9c1b7d3056a2c4f8e910d3b6a7c8e9f0123456789abcdef01234567890",
+    "blueprintId": "bp-8f4e2a9c1b7d",
+    "rfc8785Digest": "ebac26b3b8e22081d45485eb8185bd8f0c41cc28bd22553ca6cc47a6885308dc",
+    "targetStack": "react-native-expo",
+    "x402LeaseId": "lease-fa92-949",
+    "verifiedAt": "2026-12-21T11:01:11.640Z",
+    "issuedAt": "2026-12-21T11:01:11.645Z",
+    "hmacSignature": "f2553363a3e0ba6d71ff44b65f6927945093156529708f1b0583907b47bbb764",
+    "artifactsCount": 17,
+    "fileManifest": [
+      {
+        "path": "README_IDE_START.md",
+        "bytes": 729,
+        "sha256": "9143d3799aa667721049673fb79a23a86f24609f2ad2bc69db12fd2e44093be3"
+      },
+      {
+        "path": "BUSINESS_PLAN.md",
+        "bytes": 1129,
+        "sha256": "f17c8eab82068666c0793abbbb2efaebad28c08d5e94eb41153d0de609cdccd7"
+      },
+      {
+        "path": "QUALITY_GATE.md",
+        "bytes": 1779,
+        "sha256": "db7f7abfc7fa43bfb730a646503e5c7156edc0e27b79b9a8081c181fb8c5299f"
+      },
+      {
+        "path": "HUMAN_BLUEPRINT.md",
+        "bytes": 11769,
+        "sha256": "d077e585bbbfea07fdaf154e9cdb134ae770e95ef03bc5f1ef1312383e2ad75f"
+      },
+      {
+        "path": "AGENTS.md",
+        "bytes": 17736,
+        "sha256": "01d22c0748eb63437e7e759453c19e09636c55ef9193f5c3114ba520427edc53"
+      },
+      {
+        "path": "m2m/plan-ir.json",
+        "bytes": 39924,
+        "sha256": "fddf3ee445e342cfd550db7a8d0a2d9a390a741379cab0a1de8f97417821b96d"
+      },
+      {
+        "path": "m2m/parity-matrix.json",
+        "bytes": 3110,
+        "sha256": "d7a1d162e282eb494f8886f8131a0ade79fca503e6309ab65c48cdb7fb69dd85"
+      },
+      {
+        "path": "formal/plan-invariants.smt2",
+        "bytes": 416,
+        "sha256": "d2b0e9493dbff28083a3899478cc0df0c844d69438d0acc7ec96fb2339a5228c"
+      },
+      {
+        "path": "formal/StateMachine.tla",
+        "bytes": 265,
+        "sha256": "f6a78d3eede01d1cad7ef84cc10da418e7e908ee3c0cfc567c445949e2ece7f8"
+      },
+      {
+        "path": "m2m/apex-judge-evidence.json",
+        "bytes": 8181,
+        "sha256": "edf175e461c4ed71f2660d52bc62455f2a5a738675c0a3365bc8c36fd2a15c6a"
+      },
+      {
+        "path": "00_workspace_manifest/official-blueprint-certificate.json",
+        "bytes": 1711,
+        "sha256": "dc7e1714ac36f00c72107586662fc8c2fc160e437105064e4caf7c6d6f8b69a5"
+      },
+      {
+        "path": "00_workspace_manifest/export-truthfulness-manifest.json",
+        "bytes": 582,
+        "sha256": "0b1faf02995dd3b9550615743e46c360cb47c8db23c6b870de430e11ac239abf"
+      },
+      {
+        "path": "blueprint.ir.json",
+        "bytes": 26977,
+        "sha256": "9a73a9c4759c7543faccefd1aa40a38700603d6145ab32f8edd6f49f371cbc27"
+      },
+      {
+        "path": "BLUEPRINT.human.md",
+        "bytes": 12517,
+        "sha256": "d4c8b55ca55bbdf1e02f843815b33e757b8eec1cd7daad2cf52c79d0e2fee5f1"
+      },
+      {
+        "path": "BLUEPRINT.agent.json",
+        "bytes": 26557,
+        "sha256": "907ff1b475a016599e16110139a8ec65c8e799f4bdd46192ddfb99e4617619a9"
+      },
+      {
+        "path": "blueprint.verify.ts",
+        "bytes": 4741,
+        "sha256": "22cb07298f83d380878efdd3d4da261175334689932ed0a650ff9fa3dfcd48ff"
+      },
+      {
+        "path": "plan.txt",
+        "bytes": 37655,
+        "sha256": "a44d06f83ea36781e12130dc2a3e8a2ecddc148df780193539a6541803fdaf81"
+      }
+    ]
+  },
+  {
+    "receiptId": "rcpt-c7f4dc3307225b59",
+    "sessionId": "conv-c9054005-82a",
+    "planHash": "8f4e2a9c1b7d3056a2c4f8e910d3b6a7c8e9f0123456789abcdef01234567890",
+    "blueprintId": "bp-8f4e2a9c1b7d",
+    "rfc8785Digest": "1c5bc34b547e9b5e92453f13b25e99864fe93cd724d4e745cb7db1ff7cb38643",
+    "targetStack": "react-native-expo",
+    "x402LeaseId": "lease-4005-82a",
+    "verifiedAt": "2026-12-21T12:11:44.304Z",
+    "issuedAt": "2026-12-21T12:11:44.310Z",
+    "hmacSignature": "8c3384750b2d017a61b4e9b0ee3ab606add5680beecf220602f7f5646015e600",
+    "artifactsCount": 17,
+    "fileManifest": [
+      {
+        "path": "README_IDE_START.md",
+        "bytes": 729,
+        "sha256": "9143d3799aa667721049673fb79a23a86f24609f2ad2bc69db12fd2e44093be3"
+      },
+      {
+        "path": "BUSINESS_PLAN.md",
+        "bytes": 1129,
+        "sha256": "f17c8eab82068666c0793abbbb2efaebad28c08d5e94eb41153d0de609cdccd7"
+      },
+      {
+        "path": "QUALITY_GATE.md",
+        "bytes": 1779,
+        "sha256": "db7f7abfc7fa43bfb730a646503e5c7156edc0e27b79b9a8081c181fb8c5299f"
+      },
+      {
+        "path": "HUMAN_BLUEPRINT.md",
+        "bytes": 11769,
+        "sha256": "d077e585bbbfea07fdaf154e9cdb134ae770e95ef03bc5f1ef1312383e2ad75f"
+      },
+      {
+        "path": "AGENTS.md",
+        "bytes": 17736,
+        "sha256": "01d22c0748eb63437e7e759453c19e09636c55ef9193f5c3114ba520427edc53"
+      },
+      {
+        "path": "m2m/plan-ir.json",
+        "bytes": 39924,
+        "sha256": "fddf3ee445e342cfd550db7a8d0a2d9a390a741379cab0a1de8f97417821b96d"
+      },
+      {
+        "path": "m2m/parity-matrix.json",
+        "bytes": 3110,
+        "sha256": "d7a1d162e282eb494f8886f8131a0ade79fca503e6309ab65c48cdb7fb69dd85"
+      },
+      {
+        "path": "formal/plan-invariants.smt2",
+        "bytes": 416,
+        "sha256": "d2b0e9493dbff28083a3899478cc0df0c844d69438d0acc7ec96fb2339a5228c"
+      },
+      {
+        "path": "formal/StateMachine.tla",
+        "bytes": 265,
+        "sha256": "f6a78d3eede01d1cad7ef84cc10da418e7e908ee3c0cfc567c445949e2ece7f8"
+      },
+      {
+        "path": "m2m/apex-judge-evidence.json",
+        "bytes": 8181,
+        "sha256": "edf175e461c4ed71f2660d52bc62455f2a5a738675c0a3365bc8c36fd2a15c6a"
+      },
+      {
+        "path": "00_workspace_manifest/official-blueprint-certificate.json",
+        "bytes": 1711,
+        "sha256": "dc7e1714ac36f00c72107586662fc8c2fc160e437105064e4caf7c6d6f8b69a5"
+      },
+      {
+        "path": "00_workspace_manifest/export-truthfulness-manifest.json",
+        "bytes": 582,
+        "sha256": "0b1faf02995dd3b9550615743e46c360cb47c8db23c6b870de430e11ac239abf"
+      },
+      {
+        "path": "blueprint.ir.json",
+        "bytes": 42297,
+        "sha256": "c7f01697800d8cdc5127782dfca61593d8e304f639052555531294c09e836e21"
+      },
+      {
+        "path": "BLUEPRINT.human.md",
+        "bytes": 31951,
+        "sha256": "471b4dea6e67093107f7761a68e470616107c51925cc5a9a4d39a1167622572d"
+      },
+      {
+        "path": "BLUEPRINT.agent.json",
+        "bytes": 42005,
+        "sha256": "647bf478c046230ae8a065b603058dfaa82affe53c0daa4f52d202db82fa516f"
+      },
+      {
+        "path": "blueprint.verify.ts",
+        "bytes": 4741,
+        "sha256": "22cb07298f83d380878efdd3d4da261175334689932ed0a650ff9fa3dfcd48ff"
+      },
+      {
+        "path": "plan.txt",
+        "bytes": 37655,
+        "sha256": "90a59899d0e0ca3fcadab4f273e2db774d67e53910d85b9aa9d7a54a20a90e8f"
+      }
+    ]
+  },
+  {
+    "receiptId": "rcpt-40377bb0ec3707bb",
+    "sessionId": "conv-368676e2-dc2",
+    "planHash": "8f4e2a9c1b7d3056a2c4f8e910d3b6a7c8e9f0123456789abcdef01234567890",
+    "blueprintId": "bp-8f4e2a9c1b7d",
+    "rfc8785Digest": "1c5bc34b547e9b5e92453f13b25e99864fe93cd724d4e745cb7db1ff7cb38643",
+    "targetStack": "react-native-expo",
+    "x402LeaseId": "lease-76e2-dc2",
+    "verifiedAt": "2026-12-21T12:13:05.652Z",
+    "issuedAt": "2026-12-21T12:13:05.658Z",
+    "hmacSignature": "d5f3da9722909f43eb2d47ca5b8ae72bab17158248e1df83794e651dca2d3d3a",
+    "artifactsCount": 17,
+    "fileManifest": [
+      {
+        "path": "README_IDE_START.md",
+        "bytes": 729,
+        "sha256": "9143d3799aa667721049673fb79a23a86f24609f2ad2bc69db12fd2e44093be3"
+      },
+      {
+        "path": "BUSINESS_PLAN.md",
+        "bytes": 1129,
+        "sha256": "f17c8eab82068666c0793abbbb2efaebad28c08d5e94eb41153d0de609cdccd7"
+      },
+      {
+        "path": "QUALITY_GATE.md",
+        "bytes": 1779,
+        "sha256": "db7f7abfc7fa43bfb730a646503e5c7156edc0e27b79b9a8081c181fb8c5299f"
+      },
+      {
+        "path": "HUMAN_BLUEPRINT.md",
+        "bytes": 11769,
+        "sha256": "d077e585bbbfea07fdaf154e9cdb134ae770e95ef03bc5f1ef1312383e2ad75f"
+      },
+      {
+        "path": "AGENTS.md",
+        "bytes": 17736,
+        "sha256": "01d22c0748eb63437e7e759453c19e09636c55ef9193f5c3114ba520427edc53"
+      },
+      {
+        "path": "m2m/plan-ir.json",
+        "bytes": 39924,
+        "sha256": "fddf3ee445e342cfd550db7a8d0a2d9a390a741379cab0a1de8f97417821b96d"
+      },
+      {
+        "path": "m2m/parity-matrix.json",
+        "bytes": 3110,
+        "sha256": "d7a1d162e282eb494f8886f8131a0ade79fca503e6309ab65c48cdb7fb69dd85"
+      },
+      {
+        "path": "formal/plan-invariants.smt2",
+        "bytes": 416,
+        "sha256": "d2b0e9493dbff28083a3899478cc0df0c844d69438d0acc7ec96fb2339a5228c"
+      },
+      {
+        "path": "formal/StateMachine.tla",
+        "bytes": 265,
+        "sha256": "f6a78d3eede01d1cad7ef84cc10da418e7e908ee3c0cfc567c445949e2ece7f8"
+      },
+      {
+        "path": "m2m/apex-judge-evidence.json",
+        "bytes": 8181,
+        "sha256": "edf175e461c4ed71f2660d52bc62455f2a5a738675c0a3365bc8c36fd2a15c6a"
+      },
+      {
+        "path": "00_workspace_manifest/official-blueprint-certificate.json",
+        "bytes": 1711,
+        "sha256": "dc7e1714ac36f00c72107586662fc8c2fc160e437105064e4caf7c6d6f8b69a5"
+      },
+      {
+        "path": "00_workspace_manifest/export-truthfulness-manifest.json",
+        "bytes": 582,
+        "sha256": "0b1faf02995dd3b9550615743e46c360cb47c8db23c6b870de430e11ac239abf"
+      },
+      {
+        "path": "blueprint.ir.json",
+        "bytes": 42297,
+        "sha256": "c7f01697800d8cdc5127782dfca61593d8e304f639052555531294c09e836e21"
+      },
+      {
+        "path": "BLUEPRINT.human.md",
+        "bytes": 31951,
+        "sha256": "471b4dea6e67093107f7761a68e470616107c51925cc5a9a4d39a1167622572d"
+      },
+      {
+        "path": "BLUEPRINT.agent.json",
+        "bytes": 42005,
+        "sha256": "647bf478c046230ae8a065b603058dfaa82affe53c0daa4f52d202db82fa516f"
+      },
+      {
+        "path": "blueprint.verify.ts",
+        "bytes": 4741,
+        "sha256": "22cb07298f83d380878efdd3d4da261175334689932ed0a650ff9fa3dfcd48ff"
+      },
+      {
+        "path": "plan.txt",
+        "bytes": 37655,
+        "sha256": "90a59899d0e0ca3fcadab4f273e2db774d67e53910d85b9aa9d7a54a20a90e8f"
+      }
+    ]
+  },
+  {
+    "receiptId": "rcpt-b90dbb0ea18f8679",
+    "sessionId": "conv-dfa8d5ed-b64",
+    "planHash": "8f4e2a9c1b7d3056a2c4f8e910d3b6a7c8e9f0123456789abcdef01234567890",
+    "blueprintId": "bp-8f4e2a9c1b7d",
+    "rfc8785Digest": "1c5bc34b547e9b5e92453f13b25e99864fe93cd724d4e745cb7db1ff7cb38643",
+    "targetStack": "react-native-expo",
+    "x402LeaseId": "lease-d5ed-b64",
+    "verifiedAt": "2026-12-21T12:14:16.047Z",
+    "issuedAt": "2026-12-21T12:14:16.054Z",
+    "hmacSignature": "a11fd68f0b665c5a256c8dc0fc5649c436b80b96b102b3fab9e7bd78ea2f57d3",
+    "artifactsCount": 17,
+    "fileManifest": [
+      {
+        "path": "README_IDE_START.md",
+        "bytes": 729,
+        "sha256": "9143d3799aa667721049673fb79a23a86f24609f2ad2bc69db12fd2e44093be3"
+      },
+      {
+        "path": "BUSINESS_PLAN.md",
+        "bytes": 1129,
+        "sha256": "f17c8eab82068666c0793abbbb2efaebad28c08d5e94eb41153d0de609cdccd7"
+      },
+      {
+        "path": "QUALITY_GATE.md",
+        "bytes": 1779,
+        "sha256": "db7f7abfc7fa43bfb730a646503e5c7156edc0e27b79b9a8081c181fb8c5299f"
+      },
+      {
+        "path": "HUMAN_BLUEPRINT.md",
+        "bytes": 11769,
+        "sha256": "d077e585bbbfea07fdaf154e9cdb134ae770e95ef03bc5f1ef1312383e2ad75f"
+      },
+      {
+        "path": "AGENTS.md",
+        "bytes": 17736,
+        "sha256": "01d22c0748eb63437e7e759453c19e09636c55ef9193f5c3114ba520427edc53"
+      },
+      {
+        "path": "m2m/plan-ir.json",
+        "bytes": 39924,
+        "sha256": "fddf3ee445e342cfd550db7a8d0a2d9a390a741379cab0a1de8f97417821b96d"
+      },
+      {
+        "path": "m2m/parity-matrix.json",
+        "bytes": 3110,
+        "sha256": "d7a1d162e282eb494f8886f8131a0ade79fca503e6309ab65c48cdb7fb69dd85"
+      },
+      {
+        "path": "formal/plan-invariants.smt2",
+        "bytes": 416,
+        "sha256": "d2b0e9493dbff28083a3899478cc0df0c844d69438d0acc7ec96fb2339a5228c"
+      },
+      {
+        "path": "formal/StateMachine.tla",
+        "bytes": 265,
+        "sha256": "f6a78d3eede01d1cad7ef84cc10da418e7e908ee3c0cfc567c445949e2ece7f8"
+      },
+      {
+        "path": "m2m/apex-judge-evidence.json",
+        "bytes": 8181,
+        "sha256": "edf175e461c4ed71f2660d52bc62455f2a5a738675c0a3365bc8c36fd2a15c6a"
+      },
+      {
+        "path": "00_workspace_manifest/official-blueprint-certificate.json",
+        "bytes": 1711,
+        "sha256": "dc7e1714ac36f00c72107586662fc8c2fc160e437105064e4caf7c6d6f8b69a5"
+      },
+      {
+        "path": "00_workspace_manifest/export-truthfulness-manifest.json",
+        "bytes": 582,
+        "sha256": "0b1faf02995dd3b9550615743e46c360cb47c8db23c6b870de430e11ac239abf"
+      },
+      {
+        "path": "blueprint.ir.json",
+        "bytes": 42297,
+        "sha256": "c7f01697800d8cdc5127782dfca61593d8e304f639052555531294c09e836e21"
+      },
+      {
+        "path": "BLUEPRINT.human.md",
+        "bytes": 31951,
+        "sha256": "471b4dea6e67093107f7761a68e470616107c51925cc5a9a4d39a1167622572d"
+      },
+      {
+        "path": "BLUEPRINT.agent.json",
+        "bytes": 42005,
+        "sha256": "647bf478c046230ae8a065b603058dfaa82affe53c0daa4f52d202db82fa516f"
+      },
+      {
+        "path": "blueprint.verify.ts",
+        "bytes": 4741,
+        "sha256": "22cb07298f83d380878efdd3d4da261175334689932ed0a650ff9fa3dfcd48ff"
+      },
+      {
+        "path": "plan.txt",
+        "bytes": 37655,
+        "sha256": "90a59899d0e0ca3fcadab4f273e2db774d67e53910d85b9aa9d7a54a20a90e8f"
+      }
+    ]
+  },
+  {
+    "receiptId": "rcpt-daf36e0d533b53f6",
+    "sessionId": "conv-51e6947b-6f0",
+    "planHash": "8f4e2a9c1b7d3056a2c4f8e910d3b6a7c8e9f0123456789abcdef01234567890",
+    "blueprintId": "bp-8f4e2a9c1b7d",
+    "rfc8785Digest": "1c5bc34b547e9b5e92453f13b25e99864fe93cd724d4e745cb7db1ff7cb38643",
+    "targetStack": "react-native-expo",
+    "x402LeaseId": "lease-947b-6f0",
+    "verifiedAt": "2026-12-21T12:14:46.250Z",
+    "issuedAt": "2026-12-21T12:14:46.257Z",
+    "hmacSignature": "da70cc99f4a6e373438594f74355918c517aeb0e580e79625cb9138164160f56",
+    "artifactsCount": 17,
+    "fileManifest": [
+      {
+        "path": "README_IDE_START.md",
+        "bytes": 729,
+        "sha256": "9143d3799aa667721049673fb79a23a86f24609f2ad2bc69db12fd2e44093be3"
+      },
+      {
+        "path": "BUSINESS_PLAN.md",
+        "bytes": 1129,
+        "sha256": "f17c8eab82068666c0793abbbb2efaebad28c08d5e94eb41153d0de609cdccd7"
+      },
+      {
+        "path": "QUALITY_GATE.md",
+        "bytes": 1779,
+        "sha256": "db7f7abfc7fa43bfb730a646503e5c7156edc0e27b79b9a8081c181fb8c5299f"
+      },
+      {
+        "path": "HUMAN_BLUEPRINT.md",
+        "bytes": 11769,
+        "sha256": "d077e585bbbfea07fdaf154e9cdb134ae770e95ef03bc5f1ef1312383e2ad75f"
+      },
+      {
+        "path": "AGENTS.md",
+        "bytes": 17736,
+        "sha256": "01d22c0748eb63437e7e759453c19e09636c55ef9193f5c3114ba520427edc53"
+      },
+      {
+        "path": "m2m/plan-ir.json",
+        "bytes": 39924,
+        "sha256": "fddf3ee445e342cfd550db7a8d0a2d9a390a741379cab0a1de8f97417821b96d"
+      },
+      {
+        "path": "m2m/parity-matrix.json",
+        "bytes": 3110,
+        "sha256": "d7a1d162e282eb494f8886f8131a0ade79fca503e6309ab65c48cdb7fb69dd85"
+      },
+      {
+        "path": "formal/plan-invariants.smt2",
+        "bytes": 416,
+        "sha256": "d2b0e9493dbff28083a3899478cc0df0c844d69438d0acc7ec96fb2339a5228c"
+      },
+      {
+        "path": "formal/StateMachine.tla",
+        "bytes": 265,
+        "sha256": "f6a78d3eede01d1cad7ef84cc10da418e7e908ee3c0cfc567c445949e2ece7f8"
+      },
+      {
+        "path": "m2m/apex-judge-evidence.json",
+        "bytes": 8181,
+        "sha256": "edf175e461c4ed71f2660d52bc62455f2a5a738675c0a3365bc8c36fd2a15c6a"
+      },
+      {
+        "path": "00_workspace_manifest/official-blueprint-certificate.json",
+        "bytes": 1711,
+        "sha256": "dc7e1714ac36f00c72107586662fc8c2fc160e437105064e4caf7c6d6f8b69a5"
+      },
+      {
+        "path": "00_workspace_manifest/export-truthfulness-manifest.json",
+        "bytes": 582,
+        "sha256": "0b1faf02995dd3b9550615743e46c360cb47c8db23c6b870de430e11ac239abf"
+      },
+      {
+        "path": "blueprint.ir.json",
+        "bytes": 42297,
+        "sha256": "c7f01697800d8cdc5127782dfca61593d8e304f639052555531294c09e836e21"
+      },
+      {
+        "path": "BLUEPRINT.human.md",
+        "bytes": 31951,
+        "sha256": "471b4dea6e67093107f7761a68e470616107c51925cc5a9a4d39a1167622572d"
+      },
+      {
+        "path": "BLUEPRINT.agent.json",
+        "bytes": 42005,
+        "sha256": "647bf478c046230ae8a065b603058dfaa82affe53c0daa4f52d202db82fa516f"
+      },
+      {
+        "path": "blueprint.verify.ts",
+        "bytes": 4741,
+        "sha256": "22cb07298f83d380878efdd3d4da261175334689932ed0a650ff9fa3dfcd48ff"
+      },
+      {
+        "path": "plan.txt",
+        "bytes": 37655,
+        "sha256": "90a59899d0e0ca3fcadab4f273e2db774d67e53910d85b9aa9d7a54a20a90e8f"
+      }
+    ]
+  },
+  {
+    "receiptId": "rcpt-7c4aeb148faa91f6",
+    "sessionId": "conv-13843308-5d8",
+    "planHash": "8f4e2a9c1b7d3056a2c4f8e910d3b6a7c8e9f0123456789abcdef01234567890",
+    "blueprintId": "bp-8f4e2a9c1b7d",
+    "rfc8785Digest": "1c5bc34b547e9b5e92453f13b25e99864fe93cd724d4e745cb7db1ff7cb38643",
+    "targetStack": "react-native-expo",
+    "x402LeaseId": "lease-3308-5d8",
+    "verifiedAt": "2026-12-21T12:17:23.569Z",
+    "issuedAt": "2026-12-21T12:17:23.575Z",
+    "hmacSignature": "2194b95651c48bd6fe831b22b6ab5f5ca15a96df91c6acf8ee843d1c366c3c6b",
+    "artifactsCount": 17,
+    "fileManifest": [
+      {
+        "path": "README_IDE_START.md",
+        "bytes": 729,
+        "sha256": "9143d3799aa667721049673fb79a23a86f24609f2ad2bc69db12fd2e44093be3"
+      },
+      {
+        "path": "BUSINESS_PLAN.md",
+        "bytes": 1129,
+        "sha256": "f17c8eab82068666c0793abbbb2efaebad28c08d5e94eb41153d0de609cdccd7"
+      },
+      {
+        "path": "QUALITY_GATE.md",
+        "bytes": 1779,
+        "sha256": "db7f7abfc7fa43bfb730a646503e5c7156edc0e27b79b9a8081c181fb8c5299f"
+      },
+      {
+        "path": "HUMAN_BLUEPRINT.md",
+        "bytes": 11769,
+        "sha256": "d077e585bbbfea07fdaf154e9cdb134ae770e95ef03bc5f1ef1312383e2ad75f"
+      },
+      {
+        "path": "AGENTS.md",
+        "bytes": 17736,
+        "sha256": "01d22c0748eb63437e7e759453c19e09636c55ef9193f5c3114ba520427edc53"
+      },
+      {
+        "path": "m2m/plan-ir.json",
+        "bytes": 39924,
+        "sha256": "fddf3ee445e342cfd550db7a8d0a2d9a390a741379cab0a1de8f97417821b96d"
+      },
+      {
+        "path": "m2m/parity-matrix.json",
+        "bytes": 3110,
+        "sha256": "d7a1d162e282eb494f8886f8131a0ade79fca503e6309ab65c48cdb7fb69dd85"
+      },
+      {
+        "path": "formal/plan-invariants.smt2",
+        "bytes": 416,
+        "sha256": "d2b0e9493dbff28083a3899478cc0df0c844d69438d0acc7ec96fb2339a5228c"
+      },
+      {
+        "path": "formal/StateMachine.tla",
+        "bytes": 265,
+        "sha256": "f6a78d3eede01d1cad7ef84cc10da418e7e908ee3c0cfc567c445949e2ece7f8"
+      },
+      {
+        "path": "m2m/apex-judge-evidence.json",
+        "bytes": 8181,
+        "sha256": "edf175e461c4ed71f2660d52bc62455f2a5a738675c0a3365bc8c36fd2a15c6a"
+      },
+      {
+        "path": "00_workspace_manifest/official-blueprint-certificate.json",
+        "bytes": 1711,
+        "sha256": "dc7e1714ac36f00c72107586662fc8c2fc160e437105064e4caf7c6d6f8b69a5"
+      },
+      {
+        "path": "00_workspace_manifest/export-truthfulness-manifest.json",
+        "bytes": 582,
+        "sha256": "0b1faf02995dd3b9550615743e46c360cb47c8db23c6b870de430e11ac239abf"
+      },
+      {
+        "path": "blueprint.ir.json",
+        "bytes": 42297,
+        "sha256": "c7f01697800d8cdc5127782dfca61593d8e304f639052555531294c09e836e21"
+      },
+      {
+        "path": "BLUEPRINT.human.md",
+        "bytes": 31951,
+        "sha256": "471b4dea6e67093107f7761a68e470616107c51925cc5a9a4d39a1167622572d"
+      },
+      {
+        "path": "BLUEPRINT.agent.json",
+        "bytes": 42005,
+        "sha256": "647bf478c046230ae8a065b603058dfaa82affe53c0daa4f52d202db82fa516f"
+      },
+      {
+        "path": "blueprint.verify.ts",
+        "bytes": 4741,
+        "sha256": "22cb07298f83d380878efdd3d4da261175334689932ed0a650ff9fa3dfcd48ff"
+      },
+      {
+        "path": "plan.txt",
+        "bytes": 37655,
+        "sha256": "90a59899d0e0ca3fcadab4f273e2db774d67e53910d85b9aa9d7a54a20a90e8f"
+      }
+    ]
+  },
+  {
+    "receiptId": "rcpt-ac3ac362d7f8aded",
+    "sessionId": "conv-4ae82108-348",
+    "planHash": "8f4e2a9c1b7d3056a2c4f8e910d3b6a7c8e9f0123456789abcdef01234567890",
+    "blueprintId": "bp-8f4e2a9c1b7d",
+    "rfc8785Digest": "b132f46a7676e65fdb037bdea8b6d38cb50f72df0fb88d124c14023734e2b2fd",
+    "targetStack": "react-native-expo",
+    "x402LeaseId": "lease-2108-348",
+    "verifiedAt": "2026-12-21T15:50:01.951Z",
+    "issuedAt": "2026-12-21T15:50:01.963Z",
+    "hmacSignature": "09f05dfcf9d3243c0e990a43421ac91f15c3c6310281bcbb8320cafc9e6c9597",
+    "artifactsCount": 17,
+    "fileManifest": [
+      {
+        "path": "README_IDE_START.md",
+        "bytes": 729,
+        "sha256": "9143d3799aa667721049673fb79a23a86f24609f2ad2bc69db12fd2e44093be3"
+      },
+      {
+        "path": "BUSINESS_PLAN.md",
+        "bytes": 1129,
+        "sha256": "f17c8eab82068666c0793abbbb2efaebad28c08d5e94eb41153d0de609cdccd7"
+      },
+      {
+        "path": "QUALITY_GATE.md",
+        "bytes": 1779,
+        "sha256": "db7f7abfc7fa43bfb730a646503e5c7156edc0e27b79b9a8081c181fb8c5299f"
+      },
+      {
+        "path": "HUMAN_BLUEPRINT.md",
+        "bytes": 11769,
+        "sha256": "d077e585bbbfea07fdaf154e9cdb134ae770e95ef03bc5f1ef1312383e2ad75f"
+      },
+      {
+        "path": "AGENTS.md",
+        "bytes": 17736,
+        "sha256": "01d22c0748eb63437e7e759453c19e09636c55ef9193f5c3114ba520427edc53"
+      },
+      {
+        "path": "m2m/plan-ir.json",
+        "bytes": 39924,
+        "sha256": "fddf3ee445e342cfd550db7a8d0a2d9a390a741379cab0a1de8f97417821b96d"
+      },
+      {
+        "path": "m2m/parity-matrix.json",
+        "bytes": 3110,
+        "sha256": "d7a1d162e282eb494f8886f8131a0ade79fca503e6309ab65c48cdb7fb69dd85"
+      },
+      {
+        "path": "formal/plan-invariants.smt2",
+        "bytes": 416,
+        "sha256": "d2b0e9493dbff28083a3899478cc0df0c844d69438d0acc7ec96fb2339a5228c"
+      },
+      {
+        "path": "formal/StateMachine.tla",
+        "bytes": 265,
+        "sha256": "f6a78d3eede01d1cad7ef84cc10da418e7e908ee3c0cfc567c445949e2ece7f8"
+      },
+      {
+        "path": "m2m/apex-judge-evidence.json",
+        "bytes": 8181,
+        "sha256": "edf175e461c4ed71f2660d52bc62455f2a5a738675c0a3365bc8c36fd2a15c6a"
+      },
+      {
+        "path": "00_workspace_manifest/official-blueprint-certificate.json",
+        "bytes": 1711,
+        "sha256": "dc7e1714ac36f00c72107586662fc8c2fc160e437105064e4caf7c6d6f8b69a5"
+      },
+      {
+        "path": "00_workspace_manifest/export-truthfulness-manifest.json",
+        "bytes": 582,
+        "sha256": "0b1faf02995dd3b9550615743e46c360cb47c8db23c6b870de430e11ac239abf"
+      },
+      {
+        "path": "blueprint.ir.json",
+        "bytes": 42854,
+        "sha256": "f2af35f7c1c5185828356c9e6301be5b441d24e7a3ad60e38be445fdeb397321"
+      },
+      {
+        "path": "BLUEPRINT.human.md",
+        "bytes": 32521,
+        "sha256": "c4d37a3160da19031e9b353beb3c084a958d2cd2605a5c032f68d377165db68a"
+      },
+      {
+        "path": "BLUEPRINT.agent.json",
+        "bytes": 42562,
+        "sha256": "81c9755b50888a30bf80b9bda8e289bbc934bef7cd40f76024ffedd62577bbcb"
+      },
+      {
+        "path": "blueprint.verify.ts",
+        "bytes": 4741,
+        "sha256": "22cb07298f83d380878efdd3d4da261175334689932ed0a650ff9fa3dfcd48ff"
+      },
+      {
+        "path": "plan.txt",
+        "bytes": 37655,
+        "sha256": "8bc4bfa4ceea252ca02bf5757726a99ebe7ff1581f802a5574c73554df3233a4"
+      }
+    ]
+  },
+  {
+    "receiptId": "rcpt-d5e4747e3259bc3d",
+    "sessionId": "conv-003dbf7f-089",
+    "planHash": "8f4e2a9c1b7d3056a2c4f8e910d3b6a7c8e9f0123456789abcdef01234567890",
+    "blueprintId": "bp-8f4e2a9c1b7d",
+    "rfc8785Digest": "b132f46a7676e65fdb037bdea8b6d38cb50f72df0fb88d124c14023734e2b2fd",
+    "targetStack": "react-native-expo",
+    "x402LeaseId": "lease-bf7f-089",
+    "verifiedAt": "2026-12-21T15:50:28.815Z",
+    "issuedAt": "2026-12-21T15:50:28.822Z",
+    "hmacSignature": "3bd8757b4611644edde21d981ed767d54cb7745d5acfb28a5a9c542a090b12bb",
+    "artifactsCount": 17,
+    "fileManifest": [
+      {
+        "path": "README_IDE_START.md",
+        "bytes": 729,
+        "sha256": "9143d3799aa667721049673fb79a23a86f24609f2ad2bc69db12fd2e44093be3"
+      },
+      {
+        "path": "BUSINESS_PLAN.md",
+        "bytes": 1129,
+        "sha256": "f17c8eab82068666c0793abbbb2efaebad28c08d5e94eb41153d0de609cdccd7"
+      },
+      {
+        "path": "QUALITY_GATE.md",
+        "bytes": 1779,
+        "sha256": "db7f7abfc7fa43bfb730a646503e5c7156edc0e27b79b9a8081c181fb8c5299f"
+      },
+      {
+        "path": "HUMAN_BLUEPRINT.md",
+        "bytes": 11769,
+        "sha256": "d077e585bbbfea07fdaf154e9cdb134ae770e95ef03bc5f1ef1312383e2ad75f"
+      },
+      {
+        "path": "AGENTS.md",
+        "bytes": 17736,
+        "sha256": "01d22c0748eb63437e7e759453c19e09636c55ef9193f5c3114ba520427edc53"
+      },
+      {
+        "path": "m2m/plan-ir.json",
+        "bytes": 39924,
+        "sha256": "fddf3ee445e342cfd550db7a8d0a2d9a390a741379cab0a1de8f97417821b96d"
+      },
+      {
+        "path": "m2m/parity-matrix.json",
+        "bytes": 3110,
+        "sha256": "d7a1d162e282eb494f8886f8131a0ade79fca503e6309ab65c48cdb7fb69dd85"
+      },
+      {
+        "path": "formal/plan-invariants.smt2",
+        "bytes": 416,
+        "sha256": "d2b0e9493dbff28083a3899478cc0df0c844d69438d0acc7ec96fb2339a5228c"
+      },
+      {
+        "path": "formal/StateMachine.tla",
+        "bytes": 265,
+        "sha256": "f6a78d3eede01d1cad7ef84cc10da418e7e908ee3c0cfc567c445949e2ece7f8"
+      },
+      {
+        "path": "m2m/apex-judge-evidence.json",
+        "bytes": 8181,
+        "sha256": "edf175e461c4ed71f2660d52bc62455f2a5a738675c0a3365bc8c36fd2a15c6a"
+      },
+      {
+        "path": "00_workspace_manifest/official-blueprint-certificate.json",
+        "bytes": 1711,
+        "sha256": "dc7e1714ac36f00c72107586662fc8c2fc160e437105064e4caf7c6d6f8b69a5"
+      },
+      {
+        "path": "00_workspace_manifest/export-truthfulness-manifest.json",
+        "bytes": 582,
+        "sha256": "0b1faf02995dd3b9550615743e46c360cb47c8db23c6b870de430e11ac239abf"
+      },
+      {
+        "path": "blueprint.ir.json",
+        "bytes": 42854,
+        "sha256": "f2af35f7c1c5185828356c9e6301be5b441d24e7a3ad60e38be445fdeb397321"
+      },
+      {
+        "path": "BLUEPRINT.human.md",
+        "bytes": 32521,
+        "sha256": "c4d37a3160da19031e9b353beb3c084a958d2cd2605a5c032f68d377165db68a"
+      },
+      {
+        "path": "BLUEPRINT.agent.json",
+        "bytes": 42562,
+        "sha256": "81c9755b50888a30bf80b9bda8e289bbc934bef7cd40f76024ffedd62577bbcb"
+      },
+      {
+        "path": "blueprint.verify.ts",
+        "bytes": 4741,
+        "sha256": "22cb07298f83d380878efdd3d4da261175334689932ed0a650ff9fa3dfcd48ff"
+      },
+      {
+        "path": "plan.txt",
+        "bytes": 37655,
+        "sha256": "8bc4bfa4ceea252ca02bf5757726a99ebe7ff1581f802a5574c73554df3233a4"
+      }
+    ]
+  },
+  {
+    "receiptId": "pgl-rec-DE84E0AF9FF0",
+    "planId": "3a0b293c-97ba-4aaf-93dd-88d5e5864957",
+    "stepId": "b3302af4-9a1a-4f7c-8090-e0be9831464d",
+    "capability": "mint-settlement-evidence",
+    "compositeHash": "4378c4f8378231ae70757ee5850218e31492be5375a341285fbbc6766dc129bc",
+    "signature": "1ec8242ab3da456742c7993c29a0b364081d2c0ce8201307f1162a48efee058d",
+    "timestamp": "2026-12-22T02:58:07.734Z",
+    "merkleRoot": "0x_d3bfd37cb55c211415779f0297beb8a819b87711f06381279502e73753f51e92",
+    "slsaLevel": "SLSA_BUILD_LEVEL_3",
+    "status": "SEALED_PERSISTENT"
+  },
+  {
+    "receiptId": "rcpt-1965ebc0ec014f7c",
+    "sessionId": "conv-eb2d240e-78f",
+    "planHash": "8f4e2a9c1b7d3056a2c4f8e910d3b6a7c8e9f0123456789abcdef01234567890",
+    "blueprintId": "bp-8f4e2a9c1b7d",
+    "rfc8785Digest": "b132f46a7676e65fdb037bdea8b6d38cb50f72df0fb88d124c14023734e2b2fd",
+    "targetStack": "react-native-expo",
+    "x402LeaseId": "lease-240e-78f",
+    "verifiedAt": "2026-12-22T02:58:09.535Z",
+    "issuedAt": "2026-12-22T02:58:09.559Z",
+    "hmacSignature": "7fdabe4b1914811680212ec81690dc2c4d34ebb40c49fa717f382694c41496db",
+    "artifactsCount": 17,
+    "fileManifest": [
+      {
+        "path": "README_IDE_START.md",
+        "bytes": 729,
+        "sha256": "9143d3799aa667721049673fb79a23a86f24609f2ad2bc69db12fd2e44093be3"
+      },
+      {
+        "path": "BUSINESS_PLAN.md",
+        "bytes": 1129,
+        "sha256": "f17c8eab82068666c0793abbbb2efaebad28c08d5e94eb41153d0de609cdccd7"
+      },
+      {
+        "path": "QUALITY_GATE.md",
+        "bytes": 1779,
+        "sha256": "db7f7abfc7fa43bfb730a646503e5c7156edc0e27b79b9a8081c181fb8c5299f"
+      },
+      {
+        "path": "HUMAN_BLUEPRINT.md",
+        "bytes": 11769,
+        "sha256": "d077e585bbbfea07fdaf154e9cdb134ae770e95ef03bc5f1ef1312383e2ad75f"
+      },
+      {
+        "path": "AGENTS.md",
+        "bytes": 17736,
+        "sha256": "01d22c0748eb63437e7e759453c19e09636c55ef9193f5c3114ba520427edc53"
+      },
+      {
+        "path": "m2m/plan-ir.json",
+        "bytes": 39924,
+        "sha256": "fddf3ee445e342cfd550db7a8d0a2d9a390a741379cab0a1de8f97417821b96d"
+      },
+      {
+        "path": "m2m/parity-matrix.json",
+        "bytes": 3110,
+        "sha256": "d7a1d162e282eb494f8886f8131a0ade79fca503e6309ab65c48cdb7fb69dd85"
+      },
+      {
+        "path": "formal/plan-invariants.smt2",
+        "bytes": 416,
+        "sha256": "d2b0e9493dbff28083a3899478cc0df0c844d69438d0acc7ec96fb2339a5228c"
+      },
+      {
+        "path": "formal/StateMachine.tla",
+        "bytes": 265,
+        "sha256": "f6a78d3eede01d1cad7ef84cc10da418e7e908ee3c0cfc567c445949e2ece7f8"
+      },
+      {
+        "path": "m2m/apex-judge-evidence.json",
+        "bytes": 8181,
+        "sha256": "edf175e461c4ed71f2660d52bc62455f2a5a738675c0a3365bc8c36fd2a15c6a"
+      },
+      {
+        "path": "00_workspace_manifest/official-blueprint-certificate.json",
+        "bytes": 1711,
+        "sha256": "dc7e1714ac36f00c72107586662fc8c2fc160e437105064e4caf7c6d6f8b69a5"
+      },
+      {
+        "path": "00_workspace_manifest/export-truthfulness-manifest.json",
+        "bytes": 582,
+        "sha256": "0b1faf02995dd3b9550615743e46c360cb47c8db23c6b870de430e11ac239abf"
+      },
+      {
+        "path": "blueprint.ir.json",
+        "bytes": 42854,
+        "sha256": "f2af35f7c1c5185828356c9e6301be5b441d24e7a3ad60e38be445fdeb397321"
+      },
+      {
+        "path": "BLUEPRINT.human.md",
+        "bytes": 32521,
+        "sha256": "c4d37a3160da19031e9b353beb3c084a958d2cd2605a5c032f68d377165db68a"
+      },
+      {
+        "path": "BLUEPRINT.agent.json",
+        "bytes": 42562,
+        "sha256": "81c9755b50888a30bf80b9bda8e289bbc934bef7cd40f76024ffedd62577bbcb"
+      },
+      {
+        "path": "blueprint.verify.ts",
+        "bytes": 4741,
+        "sha256": "22cb07298f83d380878efdd3d4da261175334689932ed0a650ff9fa3dfcd48ff"
+      },
+      {
+        "path": "plan.txt",
+        "bytes": 37655,
+        "sha256": "8bc4bfa4ceea252ca02bf5757726a99ebe7ff1581f802a5574c73554df3233a4"
+      }
+    ]
+  }
+]

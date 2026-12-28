@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html, body {
+  background-color: #050505 !important;
+  color: #E0E0E0 !important;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: "Outfit", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Custom design classes blended from Apex Blueprint + RaftSlab */
+.theme-grid-bg {
+  background-color: #07080B;
+  background-image:
+    radial-gradient(circle at 50% 32%, rgba(14, 38, 32, 0.55) 0%, rgba(6, 7, 10, 0.96) 68%),
+    radial-gradient(#262B33 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px, 60px 60px, 60px 60px;
+}
+
+.theme-grid-midnight {
+  background-color: #060911;
+  background-image:
+    radial-gradient(circle at 50% 30%, rgba(12, 32, 58, 0.58) 0%, rgba(5, 7, 12, 0.97) 70%),
+    radial-gradient(#243044 1px, transparent 1px),
+    linear-gradient(to right, rgba(0, 216, 240, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 216, 240, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px, 60px 60px, 60px 60px;
+}
+
+.theme-grid-obsidian {
+  background-color: #050506;
+  background-image:
+    radial-gradient(circle at 50% 30%, rgba(28, 28, 32, 0.42) 0%, rgba(5, 5, 6, 0.98) 68%),
+    radial-gradient(#242428 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
+}
+
+.theme-grid-steel {
+  background-color: #070C14;
+  background-image:
+    radial-gradient(circle at 50% 28%, rgba(26, 54, 88, 0.56) 0%, rgba(7, 11, 18, 0.97) 70%),
+    radial-gradient(#2A3B52 1px, transparent 1px),
+    linear-gradient(to right, rgba(125, 179, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(125, 179, 255, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px, 60px 60px, 60px 60px;
+}
+
+.silicon-dither {
+  background-image: radial-gradient(rgba(9, 11, 14, 0.16) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+.corner-tick {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: rgba(0, 240, 255, 0.65);
+  pointer-events: none;
+}
+.corner-tick--tl { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+.corner-tick--tr { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; }
+.corner-tick--bl { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; }
+.corner-tick--br { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+
+@keyframes busFlowDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.bus-pulse-flow {
+  stroke-dasharray: 8 6;
+  animation: busFlowDash 0.85s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bus-pulse-flow {
+    animation: none;
+  }
+}
+
+.glow-cyan {
+  text-shadow: 0 0 12px rgba(0, 240, 255, 0.65);
+}
+
+.glow-box-cyan {
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.18);
+}
+
+.glow-dot-cyan {
+  box-shadow: 0 0 8px #00F0FF;
+}
+
+@layer utilities {
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.35s ease-out forwards;
+  }
+}
+
+/* Print-specific layout styling to support save-as-PDF flow */
+@media print {
+  body {
+    background-color: white !important;
+    color: black !important;
+  }
+  
+  /* Hide all normal app layout divs during print */
+  header, footer, section, button, select, input, textarea, .print\:hidden {
+    display: none !important;
+  }
+
+  /* Expose and format only the print-only container */
+  .print\:block {
+    display: block !important;
+    visibility: visible !important;
+  }
+}
+
