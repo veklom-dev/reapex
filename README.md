@@ -1,3 +1,5 @@
+> **Apex Blueprint Snapshot Notice:** The `abide/` subdirectory in this repository is a paired **snapshot** of the Apex Blueprint engine integrated with `apex-judge/` and the shared `rcpt-1421` guard spine. The canonical standalone Apex Blueprint repository is [`https://github.com/veklom-dev/apex-blueprint`](https://github.com/veklom-dev/apex-blueprint).
+
 <div align="center">
 
 <img src="./assets/veklom-logo.png" alt="VEKLOM" width="240">
